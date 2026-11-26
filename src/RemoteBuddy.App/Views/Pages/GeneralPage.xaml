@@ -108,7 +108,7 @@
                         <TextBlock Text="重新运行首次配置向导，从头逐步完成麦克风驱动检查、蓝牙遥控器连接测试与目标输入法快捷键验证。"
                                    FontSize="13" Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,6,0,0"/>
                     </StackPanel>
-                    <Button Grid.Column="1" Content="🚀 重新运行向导" VerticalAlignment="Center" Padding="16,9" Background="{DynamicResource AccentButtonBrush}"
+                    <Button Grid.Column="1" Content="🚀 重新运行向导" VerticalAlignment="Center" Padding="16,9" Foreground="{DynamicResource AccentButtonTextBrush}" Background="{DynamicResource AccentButtonBrush}"
                             Command="{Binding RerunWizardCommand}"/>
                 </Grid>
             </Border>

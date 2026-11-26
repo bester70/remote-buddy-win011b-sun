@@ -102,7 +102,7 @@
                     </Grid.ColumnDefinitions>
                     <TextBlock Grid.Column="0" Text="{Binding WarningBannerMessage}" Foreground="{DynamicResource C_FFD480}" FontSize="13" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0"/>
                     <Button Grid.Column="1" Content="{Binding WarningBannerActionText}" Padding="10,4" Margin="0,0,8,0"
-                            Background="{DynamicResource WarningButtonBrush}" BorderBrush="{DynamicResource C_B87A28}" Foreground="{DynamicResource C_FFFFFF}" VerticalAlignment="Center"
+                            Foreground="{DynamicResource AccentButtonTextBrush}" Background="{DynamicResource WarningButtonBrush}" BorderBrush="{DynamicResource C_B87A28}" VerticalAlignment="Center"
                             Command="{Binding ExecuteWarningBannerActionCommand}"
                             Visibility="{Binding WarningBannerActionText, Converter={StaticResource StringToVisibilityConverter}}"/>
                     <Button Grid.Column="2" Content="✕" Padding="8,4" Background="Transparent" BorderBrush="{DynamicResource C_8A5A1A}" Foreground="{DynamicResource C_FFD480}" VerticalAlignment="Center"

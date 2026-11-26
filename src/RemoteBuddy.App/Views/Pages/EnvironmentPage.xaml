@@ -13,7 +13,7 @@
                     <TextBlock Text="权限与驱动" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}"/>
                     <TextBlock Text="系统虚拟音频驱动与底层蓝牙输入权限环境检查" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,4,0,0"/>
                 </StackPanel>
-                <Button Grid.Column="1" Content="🔄 刷新状态" VerticalAlignment="Center" Padding="14,8" Background="{DynamicResource AccentButtonBrush}"
+                <Button Grid.Column="1" Content="🔄 刷新状态" VerticalAlignment="Center" Padding="14,8" Foreground="{DynamicResource AccentButtonTextBrush}" Background="{DynamicResource AccentButtonBrush}"
                         Command="{Binding RefreshStatusCommand}"/>
             </Grid>
 
@@ -96,7 +96,7 @@
                     <TextBlock Text="{Binding AdminStatusDescription}" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="13" TextWrapping="Wrap" Margin="0,0,0,14"/>
 
                     <StackPanel Orientation="Horizontal">
-                        <Button Content="🛡️ 以管理员身份重启本程序" Padding="16,8" Background="{DynamicResource AccentButtonBrush}" Foreground="White" FontWeight="Bold"
+                        <Button Content="🛡️ 以管理员身份重启本程序" Padding="16,8" Foreground="{DynamicResource AccentButtonTextBrush}" Background="{DynamicResource AccentButtonBrush}" FontWeight="Bold"
                                 Command="{Binding RestartAsAdministratorCommand}"
                                 Visibility="{Binding IsAdministrator, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=Inverse}"/>
                         <TextBlock Text="✅ 当前已具有管理员特权，内核 ETW 事件流捕获已处于最优工作状态" Foreground="{DynamicResource C_00CC66}" FontSize="13" VerticalAlignment="Center"
@@ -117,7 +117,7 @@
 
                     <TextBlock Text="{Binding EtwStatusDescription}" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="13" TextWrapping="Wrap" Margin="0,0,0,14"/>
 
-                    <Button Content="🔄 重试启动捕获" Padding="16,8" Background="{DynamicResource AccentButtonBrush}" Foreground="White" FontWeight="SemiBold" HorizontalAlignment="Left"
+                    <Button Content="🔄 重试启动捕获" Padding="16,8" Foreground="{DynamicResource AccentButtonTextBrush}" Background="{DynamicResource AccentButtonBrush}" FontWeight="SemiBold" HorizontalAlignment="Left"
                             Command="{Binding RetryEtwCaptureCommand}"
                             Visibility="{Binding CanRetryEtwCapture, Converter={StaticResource BoolToVisibilityConverter}}"/>
                 </StackPanel>

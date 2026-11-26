@@ -101,7 +101,7 @@
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
                 <Rectangle Grid.Column="0" Height="1" Fill="{DynamicResource C_3E3E42}" VerticalAlignment="Center"/>
-                <Button Grid.Column="1" Margin="20,0" Padding="24,10" Background="{DynamicResource AccentButtonBrush}"
+                <Button Grid.Column="1" Margin="20,0" Padding="24,10" Foreground="{DynamicResource AccentButtonTextBrush}" Background="{DynamicResource AccentButtonBrush}"
                         Command="{Binding RunWizardCommand}"
                         FontWeight="SemiBold" FontSize="14"
                         Content="通过向导修改语音键与输入工具"/>

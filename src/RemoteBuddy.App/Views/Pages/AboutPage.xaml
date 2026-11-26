@@ -87,7 +87,7 @@
                         <StackPanel Grid.Column="1" VerticalAlignment="Center" MinWidth="168" Margin="16,0,0,0">
                             <Button x:Name="OpenLogFolderButton" Content="📁 打开日志文件夹" Padding="14,8" Margin="0,0,0,8"
                                     Command="{Binding OpenLogFolderCommand}"/>
-                            <Button x:Name="CopyDiagnosticSummaryButton" Content="📋 复制诊断信息" Padding="14,8" Background="{DynamicResource AccentButtonBrush}"
+                            <Button x:Name="CopyDiagnosticSummaryButton" Content="📋 复制诊断信息" Padding="14,8" Foreground="{DynamicResource AccentButtonTextBrush}" Background="{DynamicResource AccentButtonBrush}"
                                     Command="{Binding CopyDiagnosticSummaryCommand}"/>
                         </StackPanel>
                     </Grid>

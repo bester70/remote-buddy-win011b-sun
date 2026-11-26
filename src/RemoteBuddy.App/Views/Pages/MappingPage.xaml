@@ -171,7 +171,7 @@
                     <TextBlock Text="🎮" FontSize="40" HorizontalAlignment="Center" Margin="0,0,0,12"/>
                     <TextBlock Text="尚未配置遥控器" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" HorizontalAlignment="Center" Margin="0,0,0,8"/>
                     <TextBlock Text="请先添加并配对蓝牙遥控器，完成后即可在此为每个实体按键独立设置单击、长按和双击快捷动作。" FontSize="13" Foreground="{DynamicResource SecondaryTextBrush}" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" Margin="0,0,0,20"/>
-                    <Button Content="➕ 添加遥控器" Padding="18,9" Background="{DynamicResource AccentButtonBrush}" HorizontalAlignment="Center"
+                    <Button Content="➕ 添加遥控器" Padding="18,9" Foreground="{DynamicResource AccentButtonTextBrush}" Background="{DynamicResource AccentButtonBrush}" HorizontalAlignment="Center"
                             Command="{Binding AddDeviceCommand}"/>
                 </StackPanel>
             </Border>

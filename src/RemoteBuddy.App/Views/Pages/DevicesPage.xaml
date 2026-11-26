@@ -23,7 +23,7 @@
                         Command="{Binding OpenDeviceGuideCommand}"
                         ToolTip="https://remote.zfdang.com/faq.html#hardware"
                         AutomationProperties.Name="硬件支持与选购推荐 (FAQ)"/>
-                <Button Content="➕ 添加新设备" Padding="14,8" Background="{DynamicResource AccentButtonBrush}" VerticalAlignment="Center"
+                <Button Content="➕ 添加新设备" Padding="14,8" Foreground="{DynamicResource AccentButtonTextBrush}" Background="{DynamicResource AccentButtonBrush}" VerticalAlignment="Center"
                         Command="{Binding AddDeviceCommand}"/>
             </StackPanel>
         </Grid>
@@ -52,7 +52,7 @@
                         <TextBlock Text="🎮" FontSize="36" HorizontalAlignment="Center" Margin="0,0,0,12"/>
                         <TextBlock Text="暂未配置遥控器" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" HorizontalAlignment="Center" Margin="0,0,0,6"/>
                         <TextBlock Text="请点击上方「➕ 添加新设备」运行向导，配对遥控器并完成按键和语音测试。" FontSize="13" Foreground="{DynamicResource SecondaryTextBrush}" HorizontalAlignment="Center" Margin="0,0,0,18" TextAlignment="Center"/>
-                        <Button Content="➕ 运行添加设备向导" Padding="16,8" Background="{DynamicResource AccentButtonBrush}" HorizontalAlignment="Center"
+                        <Button Content="➕ 运行添加设备向导" Padding="16,8" Foreground="{DynamicResource AccentButtonTextBrush}" Background="{DynamicResource AccentButtonBrush}" HorizontalAlignment="Center"
                                 Command="{Binding AddDeviceCommand}"/>
                     </StackPanel>
                 </Border>
@@ -106,7 +106,7 @@
                                                     ToolTip="断开当前蓝牙语音服务"
                                                     Command="{Binding DataContext.DisconnectDeviceCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                                     CommandParameter="{Binding}"/>
-                                            <Button Grid.Column="2" Content="🔄 重连" Padding="6,6" Background="{DynamicResource AccentButtonBrush}"
+                                            <Button Grid.Column="2" Content="🔄 重连" Padding="6,6" Foreground="{DynamicResource AccentButtonTextBrush}" Background="{DynamicResource AccentButtonBrush}"
                                                     ToolTip="重新建立蓝牙语音连接"
                                                     Command="{Binding DataContext.ReconnectDeviceCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                                     CommandParameter="{Binding}"/>
@@ -118,7 +118,7 @@
 
                                     <!-- If Disconnected: Connect, then Delete -->
                                     <StackPanel Visibility="{Binding IsConnected, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=Inverse}">
-                                        <Button Content="⚡ 连接设备" Margin="0,0,0,8" Padding="12,7" Background="{DynamicResource AccentButtonBrush}"
+                                        <Button Content="⚡ 连接设备" Margin="0,0,0,8" Padding="12,7" Foreground="{DynamicResource AccentButtonTextBrush}" Background="{DynamicResource AccentButtonBrush}"
                                                 Command="{Binding DataContext.ConnectDeviceCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                                 CommandParameter="{Binding}"/>
                                         <Button Content="🗑️ 删除设备" Padding="12,6" Background="Transparent" BorderBrush="{DynamicResource C_663333}" Foreground="{DynamicResource C_FF6666}"

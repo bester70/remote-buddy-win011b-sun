@@ -17,7 +17,7 @@
                         <TextBlock Text="重新运行全流程音频驱动检测、蓝牙设备连接与按键转写验收向导。"
                                    FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,4,0,0"/>
                     </StackPanel>
-                    <Button Content="🚀 重新运行向导" DockPanel.Dock="Right" VerticalAlignment="Center" Padding="16,9" Background="{DynamicResource AccentButtonBrush}"
+                    <Button Content="🚀 重新运行向导" DockPanel.Dock="Right" VerticalAlignment="Center" Padding="16,9" Foreground="{DynamicResource AccentButtonTextBrush}" Background="{DynamicResource AccentButtonBrush}"
                             Command="{Binding RerunWizardCommand}"/>
                 </DockPanel>
             </Border>

@@ -1,4 +1,4 @@
-<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <!-- Remote Buddy 主题：Dark（中性灰 + 单一靛蓝强调，状态色低饱和） -->
     <SolidColorBrush x:Key="C_1E1E1E" Color="#0F0F12"/>
@@ -19,19 +19,19 @@
     <SolidColorBrush x:Key="C_2D3036" Color="#131318"/>
     <SolidColorBrush x:Key="C_292D35" Color="#1C1C22"/>
     <SolidColorBrush x:Key="C_333842" Color="#1C1C22"/>
-    <SolidColorBrush x:Key="C_3E3E42" Color="#22222A"/>
-    <SolidColorBrush x:Key="C_333740" Color="#22222A"/>
-    <SolidColorBrush x:Key="C_383B42" Color="#22222A"/>
-    <SolidColorBrush x:Key="C_3E4249" Color="#22222A"/>
-    <SolidColorBrush x:Key="C_4A5260" Color="#2C2C36"/>
-    <SolidColorBrush x:Key="C_555555" Color="#2C2C36"/>
-    <SolidColorBrush x:Key="C_455060" Color="#2C2C36"/>
+    <SolidColorBrush x:Key="C_3E3E42" Color="#0F0F12"/>
+    <SolidColorBrush x:Key="C_333740" Color="#0F0F12"/>
+    <SolidColorBrush x:Key="C_383B42" Color="#0F0F12"/>
+    <SolidColorBrush x:Key="C_3E4249" Color="#0F0F12"/>
+    <SolidColorBrush x:Key="C_4A5260" Color="#0F0F12"/>
+    <SolidColorBrush x:Key="C_555555" Color="#0F0F12"/>
+    <SolidColorBrush x:Key="C_455060" Color="#0F0F12"/>
     <SolidColorBrush x:Key="C_FFFFFF" Color="#E6E6EA"/>
     <SolidColorBrush x:Key="C_AAAAAA" Color="#8F8F9C"/>
     <SolidColorBrush x:Key="C_CCCCCC" Color="#B4B4BF"/>
     <SolidColorBrush x:Key="C_AAB1BE" Color="#6E6E7C"/>
     <SolidColorBrush x:Key="C_007ACC" Color="#5B5FC7"/>
-    <SolidColorBrush x:Key="C_0098FF" Color="#7C7FF5"/>
+    <SolidColorBrush x:Key="C_0098FF" Color="#0F0F12"/>
     <SolidColorBrush x:Key="C_4DA6FF" Color="#A5A8FA"/>
     <SolidColorBrush x:Key="C_82C4FF" Color="#B9BCFF"/>
     <SolidColorBrush x:Key="C_88CCFF" Color="#A9ADFB"/>
@@ -76,8 +76,9 @@
     <SolidColorBrush x:Key="AccentColorBrush" Color="#5B5FC7"/>
     <SolidColorBrush x:Key="PrimaryTextBrush" Color="#E6E6EA"/>
     <SolidColorBrush x:Key="SecondaryTextBrush" Color="#8F8F9C"/>
-    <SolidColorBrush x:Key="BorderColorBrush" Color="#22222A"/>
+    <SolidColorBrush x:Key="BorderColorBrush" Color="#0F0F12"/>
     <SolidColorBrush x:Key="AccentButtonBrush" Color="#5B5FC7"/>
     <SolidColorBrush x:Key="AccentHoverBrush" Color="#1C1C22"/>
     <SolidColorBrush x:Key="WarningButtonBrush" Color="#8A6428"/>
+    <SolidColorBrush x:Key="AccentButtonTextBrush" Color="#FFFFFF"/>
 </ResourceDictionary>

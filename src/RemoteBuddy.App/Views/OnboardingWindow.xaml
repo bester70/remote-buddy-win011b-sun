@@ -44,7 +44,7 @@
                     <StackPanel>
                         <TextBlock Text="{Binding DriverStatusMessage}" FontSize="14" Foreground="{DynamicResource C_FFFFFF}" TextWrapping="Wrap" Margin="0,0,0,14"/>
                         <StackPanel Orientation="Horizontal">
-                            <Button Content="🔄 重新检测" Margin="0,0,10,0" Padding="14,6" Background="{DynamicResource AccentButtonBrush}" Command="{Binding RefreshDriverStatusCommand}"/>
+                            <Button Content="🔄 重新检测" Margin="0,0,10,0" Padding="14,6" Foreground="{DynamicResource AccentButtonTextBrush}" Background="{DynamicResource AccentButtonBrush}" Command="{Binding RefreshDriverStatusCommand}"/>
                             <Button Content="安装 VB-CABLE" Margin="0,0,10,0" Padding="14,6" Command="{Binding InstallCableCommand}"
                                     Visibility="{Binding CanInstallCable, Converter={StaticResource BoolToVisibilityConverter}}"/>
                             <Button Content="测试 VB-CABLE 环回" Padding="14,6"
@@ -64,7 +64,7 @@
             <StackPanel x:Name="Step3Panel" Visibility="Collapsed">
                 <DockPanel Margin="0,0,0,10">
                     <TextBlock Text="选择并连接您的遥控器" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" VerticalAlignment="Center"/>
-                    <Button Content="{Binding IsScanning, Converter={StaticResource BoolToScanTextConverter}, FallbackValue='🔍 扫描设备'}" HorizontalAlignment="Right" Padding="10,4" Background="{DynamicResource AccentButtonBrush}" Command="{Binding ToggleScanCommand}"/>
+                    <Button Content="{Binding IsScanning, Converter={StaticResource BoolToScanTextConverter}, FallbackValue='🔍 扫描设备'}" HorizontalAlignment="Right" Padding="10,4" Foreground="{DynamicResource AccentButtonTextBrush}" Background="{DynamicResource AccentButtonBrush}" Command="{Binding ToggleScanCommand}"/>
                 </DockPanel>
                 <TextBlock Text="点击“扫描设备”查找已配对及正在广播的遥控器，再点击“连接”建立语音服务。已在 Windows 蓝牙设置中连接的遥控器无需重新配对。" Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,0,0,14"/>
 
@@ -237,7 +237,7 @@
             <Border Padding="0,10,0,0" BorderBrush="{DynamicResource BorderColorBrush}" BorderThickness="0,1,0,0">
                 <DockPanel LastChildFill="False">
                     <Button Content="上一步" DockPanel.Dock="Left" Width="100" Command="{Binding PreviousStepCommand}" IsEnabled="{Binding CanGoPrevious}"/>
-                    <Button Content="{Binding NextButtonText}" DockPanel.Dock="Right" Width="120" Background="{DynamicResource AccentButtonBrush}" Command="{Binding NextStepCommand}"/>
+                    <Button Content="{Binding NextButtonText}" DockPanel.Dock="Right" Width="120" Foreground="{DynamicResource AccentButtonTextBrush}" Background="{DynamicResource AccentButtonBrush}" Command="{Binding NextStepCommand}"/>
                 </DockPanel>
             </Border>
         </StackPanel>
