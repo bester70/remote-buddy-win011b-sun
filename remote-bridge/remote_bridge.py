@@ -74,13 +74,20 @@ BUTTON_OF_USAGE = {
     0x00E9: "VolumeUp",
     0x00EA: "VolumeDown",
     0x00E2: "Mute",
-    0x0189: "PlayPause",
+    0x00CD: "PlayPause",
+    0x0189: "Input",       # 输入源切换键（协议表：0x0189 / 0x0089 均为 Input）
+    0x0089: "Input",
     0x019E: "Power",
     0x0077: "YouTube",     # 谷歌私有 usage，非标准 Consumer 页含义
     0x0078: "Netflix",
+    0x0079: "Custom",
     0x0221: "Menu",
 }
 USAGE_OF_BUTTON = {v: k for k, v in BUTTON_OF_USAGE.items()}
+# 一个逻辑按键可能对应多个 usage（如 Input = 0x0189 / 0x0089），全部注册才能各批次都生效
+USAGES_OF_BUTTON = {}
+for _usage, _button in BUTTON_OF_USAGE.items():
+    USAGES_OF_BUTTON.setdefault(_button, []).append(_usage)
 
 # 手势时序（毫秒）—— 与 Remote Buddy 的 RemoteButtonGestures 完全一致
 DOUBLE_MS = 300         # DoubleClickMilliseconds
@@ -454,8 +461,8 @@ def load_remote_buddy_rules(path=RB_CONFIG, emit=print):
     rules = {}
     for m in device.get("Mappings") or []:
         button = (m.get("Button") or "").strip()
-        usage = USAGE_OF_BUTTON.get(button)
-        if usage is None:
+        usages = USAGES_OF_BUTTON.get(button)
+        if not usages:
             continue                        # Menu / LiveTv / YouTube 等本机没有物理键
         r = Rule(button)
         r.click = build_action(m.get("ClickAction"), m.get("ClickShortcut"),
@@ -464,7 +471,8 @@ def load_remote_buddy_rules(path=RB_CONFIG, emit=print):
                                 m.get("DoubleClickText"), m.get("DoubleClickMedia"))
         r.long = build_action(m.get("LongPressAction"), m.get("LongPressShortcut"),
                               m.get("LongPressText"), m.get("LongPressMedia"))
-        rules[usage] = r
+        for usage in usages:
+            rules[usage] = r
 
     emit(f"# 映射来源 {path}")
     emit(f"# 设备 {device.get('Name')} ({device.get('Id')})  共 {len(rules)} 个按键")
