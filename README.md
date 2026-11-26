@@ -2,20 +2,30 @@
 
 > ## 关于本仓库
 >
-> 这是 [**zfdang/remote-buddy-windows**](https://github.com/zfdang/remote-buddy-windows) 的修改版（fork）。
+> 本项目基于 [**zfdang/remote-buddy-windows**](https://github.com/zfdang/remote-buddy-windows) 修改而来，在此衷心感谢原作者 [zfdang](https://github.com/zfdang) 的优秀工作。
 >
-> - **原作者**：[zfdang](https://github.com/zfdang)，原项目地址见上方链接
+> - **参考项目**：[zfdang/remote-buddy-windows](https://github.com/zfdang/remote-buddy-windows)（Windows 原版）、[zfdang/remote-buddy](https://github.com/zfdang/remote-buddy)（macOS 原生版）
 > - **许可**：沿用原项目的 GPL-3.0-only，原始版权与许可声明完整保留
 > - **性质**：只做增量实现，不改变原有功能与交互方式
 >
-> ### 本分支新增的内容
+> ### 与原版 Remote Buddy 的区别
 >
-> | 新增 | 说明 |
-> | --- | --- |
-> | 日间 / 夜间配色 | 「通用」页新增「外观配色」切换按钮，点击即时生效，选择写入 `config.json` 的 `Theme` 字段；深浅两套色板各 78 个色值（Themes/Dark.xaml、Themes/Light.xaml），中性灰为主、单一靛蓝强调、状态色低饱和，切换时整份主题字典替换，不重建窗口 |
-> | G9N9N 固件版本区分 | 按 `REV&011B` / `REV&0110` 识别两种谷歌遥控器，分别决定哪些按键需要补注入、哪些交给系统原生处理 |
-> | YouTube / Netflix 按键 | 补齐这两个按键的 Usage 映射（`0x0077` / `0x0078`） |
-> | `remote-bridge/` | 011B 固件遥控器的按键桥接工具（Python + Frida），解决固件报文长度与 HID 描述符不一致导致系统整包丢弃的问题 |
+> #### 1. G9N9N 011B 遥控器全键支持（本分支的核心改进）
+>
+> 011B 固件的谷歌电视遥控器存在固件缺陷：HID 报文长度与设备声明的描述符不一致，导致 Windows 系统将大部分按键报文**整包丢弃**——只有语音键能正常工作，方向键、OK 键、返回键等全部无响应。
+>
+> 本分支通过两层机制解决：
+>
+> - **`remote-bridge/` 按键桥接工具**（Python + Frida）：旁路监听遥控器原始报文，把被系统丢弃的按键注入回系统，使 011B 遥控器在 Windows 上实现全键可用
+> - **固件版本自动识别**：从注册表读取设备 `REV&011B` / `REV&0110` 固件版本号，按版本自动决定处理策略——011B 全部按键走桥接注入，0110 固件无此缺陷、由系统原生处理，两种遥控器可按需选择
+>
+> #### 2. 日间 / 夜间配色
+>
+> 「通用」页新增「外观配色」切换，深浅两套主题即时生效、无需重启：
+>
+> - 深浅两套独立色板（`Themes/Dark.xaml`、`Themes/Light.xaml`），中性灰为主、状态色低饱和的简约风格
+> - 所有界面颜色走 `DynamicResource`，切换时整份主题字典替换，不重建窗口
+> - 选择持久化在 `config.json` 的 `Theme` 字段
 >
 > 安装包、设备兼容列表与使用说明请以原项目为准。
 
