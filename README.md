@@ -220,7 +220,7 @@ dotnet test RemoteBuddy.sln -c Release
 .\scripts\test.ps1
 ```
 
-发布包通过 GitHub Actions 工作流使用 `dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true` 生成免安装 `.zip` 压缩包（附带 `LICENSE` 与 `THIRD_PARTY_NOTICES.md`）。
+发布包使用 `dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true` 生成免安装 `.zip` 压缩包（附带 `LICENSE` 与 `THIRD_PARTY_NOTICES.md`）。
 
 ---
 
