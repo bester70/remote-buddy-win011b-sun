@@ -952,6 +952,12 @@ def main():
         config = args[args.index("--config") + 1]
 
     if "--dump" in args:
+        found = detect_remote_revisions()
+        if found:
+            print("# 检测到已配对的谷歌遥控器：" +
+                  "、".join(f"REV&{rev}（地址 …{addr[-6:]}）" for addr, rev in found.items()))
+        else:
+            print("# 未在注册表中找到已配对的谷歌遥控器（请先在 Windows 蓝牙设置中配对）")
         rules = load_remote_buddy_rules(config, print)
         if rules is None:
             return 1

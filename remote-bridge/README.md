@@ -10,6 +10,59 @@
 
 `REV&0110` 批次没有这个缺陷，由系统原生处理，**不需要**本工具。
 
+## 如何确认自己的遥控器是不是 011B
+
+遥控器需先在 Windows 蓝牙设置里**完成配对**（配对过一次即可，不必保持连接），注册表里才会有它的记录。以下任一种方式都能查到固件版本。
+
+### 方式一：注册表（最直接）
+
+1. `Win + R` 输入 `regedit` 回车；
+2. 定位到 `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\BTHLEDEVICE`；
+3. 在下面找名称中包含 `REV&` 的子键，键名里的 `REV&xxxx` 就是固件版本，末尾 12 位是遥控器的蓝牙地址。
+
+> 同一只遥控器会在多个蓝牙服务 UUID 下各有一条子键（`00001812` 是 HID over GATT），版本号相同，任选一条查看即可。
+
+键名示例：
+
+```text
+{00001812-0000-1000-8000-00805f9b34fb}_Dev_VID&0218d1_PID&9450_REV&011b_b585d046eee6
+                                                          └── 011B ──┘  └─ 蓝牙地址 ─┘
+```
+
+看到 `REV&011b` 就是 011B 批次，需要本桥接工具；`REV&0110` 则不需要。
+
+### 方式二：PowerShell 一行命令
+
+```powershell
+Get-ChildItem "HKLM:\SYSTEM\CurrentControlSet\Enum\BTHLEDEVICE" |
+  Where-Object PSChildName -match 'REV&' |
+  Where-Object PSChildName -match 'REV&([0-9A-Fa-f]{4})_([0-9A-Fa-f]{12})' |
+  ForEach-Object { "REV&{0}  地址 …{1}" -f $Matches[1], $Matches[2].Substring(6) } |
+  Select-Object -Unique
+```
+
+输出一行 `REV&011b  地址 …XXXXXX` 即为 011B。若没有任何输出，说明还没有配对过遥控器，或电脑上只有非谷歌遥控器。
+
+### 方式三：桥接自带检测
+
+需已安装 Python 与 `frida`（见下方「依赖」）。
+
+```bat
+python remote_bridge.py --dump
+```
+
+第一行会输出检测到的固件版本，例如：
+
+```text
+# 检测到已配对的谷歌遥控器：REV&011B（地址 …46EEE6）
+```
+
+运行 `python remote_bridge.py` 常驻时，启动日志也会打印同样的信息。
+
+### 常见表现（仅作参考）
+
+如果遥控器已配对、语音键能正常唤起录音，但方向键、OK、返回等按键**完全没反应**，基本可以判定是 011B 批次；反之如果普通按键大多可用，说明是 0110 批次或系统已能直接解析。最终仍以注册表或桥接自检的输出为准。
+
 ## 依赖
 
 - Windows 10 / 11，**管理员权限**（需要附加系统进程）
