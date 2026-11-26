@@ -101,7 +101,7 @@ Remote Buddy 使用 Windows 蓝牙与输入接口采集遥控器信号，用 USB
 
 ## 快速上手
 
-1. **获取程序并完整解压**：从**本仓库的 Releases 页面**下载 `Remote_Buddy_Windows_*_x64.zip`（自包含单文件绿色版，基于 .NET 10 LTS 发布，无需另装运行库）；也可以按「从源码构建与测试」自行编译。将压缩包**完整解压**到固定目录（例如 `D:\Tools\RemoteBuddy`）。
+1. **获取程序并完整解压**：从本仓库 [Releases](https://github.com/bester70/remote-buddy-win011b-sun/releases/latest) 页面下载 `Remote_Buddy_Windows_*_x64.zip`（自包含单文件绿色版，基于 .NET 10 LTS 发布，无需另装运行库）；也可以按「从源码构建与测试」自行编译。将压缩包**完整解压**到固定目录（例如 `D:\Tools\RemoteBuddy`）。
 2. **以管理员身份运行**：右键点击 `RemoteBuddy.App.exe` 选择**「以管理员身份运行」**（首次运行若出现 SmartScreen 提示，可点击「更多信息 → 仍要运行」）。
    > 💡 **为什么推荐管理员权限**：
    > - 通过 **BthPort ETW** 内核事件完整捕获 Chromecast G9N9N 普通按键以及小米 RC003 的返回、音量加减键；
