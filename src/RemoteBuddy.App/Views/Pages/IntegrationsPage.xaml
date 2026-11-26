@@ -32,9 +32,9 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <StackPanel Grid.Column="0" Margin="0,0,16,0">
-                    <TextBlock Text="输入法与语音工具集成" FontSize="22" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}"/>
+                    <TextBlock Text="输入法与语音工具集成" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}"/>
                     <TextBlock Text="查看当前生效的语音触发方式与输入工具；如需更换或测试，请通过向导完成。"
-                               Foreground="{StaticResource SecondaryTextBrush}" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                               Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,4,0,0" TextWrapping="Wrap"/>
                 </StackPanel>
                 <Button x:Name="HeaderFaqLinkButton"
                         Grid.Column="1"
@@ -56,17 +56,17 @@
                 </Grid.ColumnDefinitions>
 
                 <!-- Panel 1: 语音触发方式 -->
-                <Border Grid.Column="0" Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource BorderColorBrush}" BorderThickness="1" CornerRadius="8" Padding="18">
+                <Border Grid.Column="0" Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource BorderColorBrush}" BorderThickness="1" CornerRadius="8" Padding="18">
                     <StackPanel>
-                        <TextBlock Text="语音触发方式" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}" Margin="0,0,0,12"/>
+                        <TextBlock Text="语音触发方式" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12"/>
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                            <TextBlock Text="⌨️ 语音键：" Foreground="{StaticResource SecondaryTextBrush}" FontSize="13"/>
-                            <TextBlock Text="{Binding CurrentTriggerModeDisplay}" Foreground="{StaticResource C_FFFFFF}" FontWeight="Medium" FontSize="13"/>
+                            <TextBlock Text="⌨️ 语音键：" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="13"/>
+                            <TextBlock Text="{Binding CurrentTriggerModeDisplay}" Foreground="{DynamicResource C_FFFFFF}" FontWeight="Medium" FontSize="13"/>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-                            <TextBlock Text="🔘 唤起按键：" Foreground="{StaticResource SecondaryTextBrush}" FontSize="13"/>
-                            <Border Background="{StaticResource C_25272B}" BorderBrush="{StaticResource BorderColorBrush}" BorderThickness="1" CornerRadius="4" Padding="6,2">
-                                <TextBlock Text="{Binding CurrentShortcutDisplay}" Foreground="{StaticResource C_FFFFFF}" FontFamily="Consolas" FontSize="12"/>
+                            <TextBlock Text="🔘 唤起按键：" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="13"/>
+                            <Border Background="{DynamicResource C_25272B}" BorderBrush="{DynamicResource BorderColorBrush}" BorderThickness="1" CornerRadius="4" Padding="6,2">
+                                <TextBlock Text="{Binding CurrentShortcutDisplay}" Foreground="{DynamicResource C_FFFFFF}" FontFamily="Consolas" FontSize="12"/>
                             </Border>
                         </StackPanel>
                         <Grid>
@@ -74,20 +74,20 @@
                                 <ColumnDefinition Width="Auto"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
-                            <TextBlock Grid.Column="0" Text="🔊 音频路由：" Foreground="{StaticResource SecondaryTextBrush}" FontSize="13"/>
+                            <TextBlock Grid.Column="0" Text="🔊 音频路由：" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="13"/>
                             <TextBlock Grid.Column="1" Text="{Binding VirtualCableStatusDescription}" Foreground="{Binding VirtualCableStatusBrush}" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center"/>
                         </Grid>
                     </StackPanel>
                 </Border>
 
                 <!-- Panel 2: 当前集成工具 -->
-                <Border Grid.Column="2" Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource BorderColorBrush}" BorderThickness="1" CornerRadius="8" Padding="18">
+                <Border Grid.Column="2" Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource BorderColorBrush}" BorderThickness="1" CornerRadius="8" Padding="18">
                     <StackPanel>
-                        <TextBlock Text="当前集成工具" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}" Margin="0,0,0,12"/>
-                        <TextBlock Text="{Binding CurrentToolDisplayName}" FontSize="20" FontWeight="SemiBold" Foreground="{StaticResource C_4DA6FF}" Margin="0,0,0,10"/>
-                        <Border Background="{StaticResource C_25282E}" CornerRadius="6" Padding="10,8">
+                        <TextBlock Text="当前集成工具" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12"/>
+                        <TextBlock Text="{Binding CurrentToolDisplayName}" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource C_4DA6FF}" Margin="0,0,0,10"/>
+                        <Border Background="{DynamicResource C_25282E}" CornerRadius="6" Padding="10,8">
                             <TextBlock Text="💡 提示：输入法中的录音麦克风需指定为【CABLE Output (VB-Audio Virtual Cable)】"
-                                       FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="Wrap"/>
+                                       FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap"/>
                         </Border>
                     </StackPanel>
                 </Border>
@@ -100,16 +100,16 @@
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
-                <Rectangle Grid.Column="0" Height="1" Fill="{StaticResource C_3E3E42}" VerticalAlignment="Center"/>
-                <Button Grid.Column="1" Margin="20,0" Padding="24,10" Background="{StaticResource AccentButtonBrush}"
+                <Rectangle Grid.Column="0" Height="1" Fill="{DynamicResource C_3E3E42}" VerticalAlignment="Center"/>
+                <Button Grid.Column="1" Margin="20,0" Padding="24,10" Background="{DynamicResource AccentButtonBrush}"
                         Command="{Binding RunWizardCommand}"
                         FontWeight="SemiBold" FontSize="14"
                         Content="通过向导修改语音键与输入工具"/>
-                <Rectangle Grid.Column="2" Height="1" Fill="{StaticResource C_3E3E42}" VerticalAlignment="Center"/>
+                <Rectangle Grid.Column="2" Height="1" Fill="{DynamicResource C_3E3E42}" VerticalAlignment="Center"/>
             </Grid>
 
             <!-- Presets Section Header -->
-            <TextBlock Text="支持的语音工具" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}" Margin="0,0,0,12"/>
+            <TextBlock Text="支持的语音工具" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12"/>
 
             <!-- Presets Grid -->
             <Grid Margin="0,0,0,24">
@@ -133,18 +133,18 @@
                         BorderThickness="1.5" CornerRadius="12" Padding="18">
                     <DockPanel LastChildFill="True">
                         <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
-                            <TextBlock Text="微信输入法" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}"/>
-                            <Border Background="{StaticResource C_1C3827}" BorderBrush="{StaticResource C_2D6A42}" BorderThickness="1" CornerRadius="10" Padding="8,2" HorizontalAlignment="Right"
+                            <TextBlock Text="微信输入法" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                            <Border Background="{DynamicResource C_1C3827}" BorderBrush="{DynamicResource C_2D6A42}" BorderThickness="1" CornerRadius="10" Padding="8,2" HorizontalAlignment="Right"
                                     Visibility="{Binding SelectedTool, Converter={StaticResource EqualValueToVisibilityConverter}, ConverterParameter=WeChatInput}">
-                                <TextBlock Text="当前使用" FontSize="11" Foreground="{StaticResource C_44FF88}" FontWeight="SemiBold"/>
+                                <TextBlock Text="当前使用" FontSize="11" Foreground="{DynamicResource C_44FF88}" FontWeight="SemiBold"/>
                             </Border>
                         </DockPanel>
                         <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal">
-                            <TextBlock Text="✓ 正在生效" Foreground="{StaticResource C_00CC66}" FontSize="12" VerticalAlignment="Center" Margin="10,0,0,0"
+                            <TextBlock Text="✓ 正在生效" Foreground="{DynamicResource C_00CC66}" FontSize="12" VerticalAlignment="Center" Margin="10,0,0,0"
                                        Visibility="{Binding SelectedTool, Converter={StaticResource EqualValueToVisibilityConverter}, ConverterParameter=WeChatInput}"/>
                         </StackPanel>
                         <TextBlock Text="{x:Static vm:OnboardingViewModel.WeChatVoiceSetup}"
-                                   FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,0,0,14"/>
+                                   FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,0,0,14"/>
                     </DockPanel>
                 </Border>
 
@@ -155,18 +155,18 @@
                         BorderThickness="1.5" CornerRadius="12" Padding="18">
                     <DockPanel LastChildFill="True">
                         <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
-                            <TextBlock Text="豆包输入法 / 客户端" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}"/>
-                            <Border Background="{StaticResource C_1C3827}" BorderBrush="{StaticResource C_2D6A42}" BorderThickness="1" CornerRadius="10" Padding="8,2" HorizontalAlignment="Right"
+                            <TextBlock Text="豆包输入法 / 客户端" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                            <Border Background="{DynamicResource C_1C3827}" BorderBrush="{DynamicResource C_2D6A42}" BorderThickness="1" CornerRadius="10" Padding="8,2" HorizontalAlignment="Right"
                                     Visibility="{Binding SelectedTool, Converter={StaticResource EqualValueToVisibilityConverter}, ConverterParameter=DoubaoInput}">
-                                <TextBlock Text="当前使用" FontSize="11" Foreground="{StaticResource C_44FF88}" FontWeight="SemiBold"/>
+                                <TextBlock Text="当前使用" FontSize="11" Foreground="{DynamicResource C_44FF88}" FontWeight="SemiBold"/>
                             </Border>
                         </DockPanel>
                         <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal">
-                            <TextBlock Text="✓ 正在生效" Foreground="{StaticResource C_00CC66}" FontSize="12" VerticalAlignment="Center" Margin="10,0,0,0"
+                            <TextBlock Text="✓ 正在生效" Foreground="{DynamicResource C_00CC66}" FontSize="12" VerticalAlignment="Center" Margin="10,0,0,0"
                                        Visibility="{Binding SelectedTool, Converter={StaticResource EqualValueToVisibilityConverter}, ConverterParameter=DoubaoInput}"/>
                         </StackPanel>
                         <TextBlock Text="{x:Static vm:OnboardingViewModel.DoubaoVoiceSetup}"
-                                   FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,0,0,14"/>
+                                   FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,0,0,14"/>
                     </DockPanel>
                 </Border>
 
@@ -177,18 +177,18 @@
                         BorderThickness="1.5" CornerRadius="12" Padding="18">
                     <DockPanel LastChildFill="True">
                         <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
-                            <TextBlock Text="腾讯 Chatterfly" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}"/>
-                            <Border Background="{StaticResource C_1C3827}" BorderBrush="{StaticResource C_2D6A42}" BorderThickness="1" CornerRadius="10" Padding="8,2" HorizontalAlignment="Right"
+                            <TextBlock Text="腾讯 Chatterfly" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                            <Border Background="{DynamicResource C_1C3827}" BorderBrush="{DynamicResource C_2D6A42}" BorderThickness="1" CornerRadius="10" Padding="8,2" HorizontalAlignment="Right"
                                     Visibility="{Binding SelectedTool, Converter={StaticResource EqualValueToVisibilityConverter}, ConverterParameter=Chatterfly}">
-                                <TextBlock Text="当前使用" FontSize="11" Foreground="{StaticResource C_44FF88}" FontWeight="SemiBold"/>
+                                <TextBlock Text="当前使用" FontSize="11" Foreground="{DynamicResource C_44FF88}" FontWeight="SemiBold"/>
                             </Border>
                         </DockPanel>
                         <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal">
-                            <TextBlock Text="✓ 正在生效" Foreground="{StaticResource C_00CC66}" FontSize="12" VerticalAlignment="Center" Margin="10,0,0,0"
+                            <TextBlock Text="✓ 正在生效" Foreground="{DynamicResource C_00CC66}" FontSize="12" VerticalAlignment="Center" Margin="10,0,0,0"
                                        Visibility="{Binding SelectedTool, Converter={StaticResource EqualValueToVisibilityConverter}, ConverterParameter=Chatterfly}"/>
                         </StackPanel>
                         <TextBlock Text="{x:Static vm:OnboardingViewModel.ChatterflyVoiceSetup}"
-                                   FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,0,0,14"/>
+                                   FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,0,0,14"/>
                     </DockPanel>
                 </Border>
 
@@ -199,18 +199,18 @@
                         BorderThickness="1.5" CornerRadius="12" Padding="18">
                     <DockPanel LastChildFill="True">
                         <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
-                            <TextBlock Text="Typeless 智能转写" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}"/>
-                            <Border Background="{StaticResource C_1C3827}" BorderBrush="{StaticResource C_2D6A42}" BorderThickness="1" CornerRadius="10" Padding="8,2" HorizontalAlignment="Right"
+                            <TextBlock Text="Typeless 智能转写" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                            <Border Background="{DynamicResource C_1C3827}" BorderBrush="{DynamicResource C_2D6A42}" BorderThickness="1" CornerRadius="10" Padding="8,2" HorizontalAlignment="Right"
                                     Visibility="{Binding SelectedTool, Converter={StaticResource EqualValueToVisibilityConverter}, ConverterParameter=Typeless}">
-                                <TextBlock Text="当前使用" FontSize="11" Foreground="{StaticResource C_44FF88}" FontWeight="SemiBold"/>
+                                <TextBlock Text="当前使用" FontSize="11" Foreground="{DynamicResource C_44FF88}" FontWeight="SemiBold"/>
                             </Border>
                         </DockPanel>
                         <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal">
-                            <TextBlock Text="✓ 正在生效" Foreground="{StaticResource C_00CC66}" FontSize="12" VerticalAlignment="Center" Margin="10,0,0,0"
+                            <TextBlock Text="✓ 正在生效" Foreground="{DynamicResource C_00CC66}" FontSize="12" VerticalAlignment="Center" Margin="10,0,0,0"
                                        Visibility="{Binding SelectedTool, Converter={StaticResource EqualValueToVisibilityConverter}, ConverterParameter=Typeless}"/>
                         </StackPanel>
                         <TextBlock Text="支持 Typeless 全局听写客户端，长按语音键录音，松开即刻转写为精准文字。（默认快捷键 Ctrl+Alt+V）"
-                                   FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,0,0,14"/>
+                                   FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,0,0,14"/>
                     </DockPanel>
                 </Border>
 
@@ -221,18 +221,18 @@
                         BorderThickness="1.5" CornerRadius="12" Padding="18">
                     <DockPanel LastChildFill="True">
                         <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
-                            <TextBlock Text="Windows 语音听写" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}"/>
-                            <Border Background="{StaticResource C_1C3827}" BorderBrush="{StaticResource C_2D6A42}" BorderThickness="1" CornerRadius="10" Padding="8,2" HorizontalAlignment="Right"
+                            <TextBlock Text="Windows 语音听写" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                            <Border Background="{DynamicResource C_1C3827}" BorderBrush="{DynamicResource C_2D6A42}" BorderThickness="1" CornerRadius="10" Padding="8,2" HorizontalAlignment="Right"
                                     Visibility="{Binding SelectedTool, Converter={StaticResource EqualValueToVisibilityConverter}, ConverterParameter=WindowsDictation}">
-                                <TextBlock Text="当前使用" FontSize="11" Foreground="{StaticResource C_44FF88}" FontWeight="SemiBold"/>
+                                <TextBlock Text="当前使用" FontSize="11" Foreground="{DynamicResource C_44FF88}" FontWeight="SemiBold"/>
                             </Border>
                         </DockPanel>
                         <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal">
-                            <TextBlock Text="✓ 正在生效" Foreground="{StaticResource C_00CC66}" FontSize="12" VerticalAlignment="Center" Margin="10,0,0,0"
+                            <TextBlock Text="✓ 正在生效" Foreground="{DynamicResource C_00CC66}" FontSize="12" VerticalAlignment="Center" Margin="10,0,0,0"
                                        Visibility="{Binding SelectedTool, Converter={StaticResource EqualValueToVisibilityConverter}, ConverterParameter=WindowsDictation}"/>
                         </StackPanel>
                         <TextBlock Text="Windows 10/11 内置原生语音听写，单击切换开始与停止，无需安装第三方软件。（快捷键 Win+H）"
-                                   FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,0,0,14"/>
+                                   FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,0,0,14"/>
                     </DockPanel>
                 </Border>
 
@@ -243,18 +243,18 @@
                         BorderThickness="1.5" CornerRadius="12" Padding="18">
                     <DockPanel LastChildFill="True">
                         <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
-                            <TextBlock Text="其他语音工具" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}"/>
-                            <Border Background="{StaticResource C_1C3827}" BorderBrush="{StaticResource C_2D6A42}" BorderThickness="1" CornerRadius="10" Padding="8,2" HorizontalAlignment="Right"
+                            <TextBlock Text="其他语音工具" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                            <Border Background="{DynamicResource C_1C3827}" BorderBrush="{DynamicResource C_2D6A42}" BorderThickness="1" CornerRadius="10" Padding="8,2" HorizontalAlignment="Right"
                                     Visibility="{Binding SelectedTool, Converter={StaticResource EqualValueToVisibilityConverter}, ConverterParameter=Custom}">
-                                <TextBlock Text="当前使用" FontSize="11" Foreground="{StaticResource C_44FF88}" FontWeight="SemiBold"/>
+                                <TextBlock Text="当前使用" FontSize="11" Foreground="{DynamicResource C_44FF88}" FontWeight="SemiBold"/>
                             </Border>
                         </DockPanel>
                         <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal">
-                            <TextBlock Text="✓ 正在生效" Foreground="{StaticResource C_00CC66}" FontSize="12" VerticalAlignment="Center" Margin="10,0,0,0"
+                            <TextBlock Text="✓ 正在生效" Foreground="{DynamicResource C_00CC66}" FontSize="12" VerticalAlignment="Center" Margin="10,0,0,0"
                                        Visibility="{Binding SelectedTool, Converter={StaticResource EqualValueToVisibilityConverter}, ConverterParameter=Custom}"/>
                         </StackPanel>
                         <TextBlock Text="适用于任意支持全局快捷键的第三方语音输入工具。点击上方「通过向导修改语音键与输入工具」即可自定义快捷键、触发方式并实测转写效果，并将该工具的麦克风设为 CABLE Output (VB-Audio Virtual Cable)。"
-                                   FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,0,0,14"/>
+                                   FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,0,0,14"/>
                     </DockPanel>
                 </Border>
             </Grid>

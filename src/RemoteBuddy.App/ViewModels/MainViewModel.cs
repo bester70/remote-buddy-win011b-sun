@@ -1,8 +1,10 @@
-// Copyright (C) 2026 Remote Buddy Contributors
+﻿// Copyright (C) 2026 Remote Buddy Contributors
 // SPDX-License-Identifier: GPL-3.0-only
 
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using System.Windows.Media;
+using RemoteBuddy.App.Converters;
 using RemoteBuddy.App.Services;
 using RemoteBuddy.Core.Bluetooth;
 using RemoteBuddy.Core.Config;
@@ -127,13 +129,13 @@ public partial class MainViewModel : ObservableObject, IDisposable
         _ => "ETW 按键捕获：待机"
     };
 
-    public string EtwIndicatorColor => EtwCaptureStatus switch
+    public Brush EtwIndicatorColor => EtwCaptureStatus switch
     {
-        EtwCaptureStatus.RunningInProcess or EtwCaptureStatus.RunningElevatedWorker => "#44FF88",
-        EtwCaptureStatus.Starting => "#88CCFF",
-        EtwCaptureStatus.ElevationDeclined or EtwCaptureStatus.Disconnected => "#FFB347",
-        EtwCaptureStatus.Failed => "#FF6666",
-        _ => "#888888"
+        EtwCaptureStatus.RunningInProcess or EtwCaptureStatus.RunningElevatedWorker => ThemeBrush.Pick("C_44FF88"),
+        EtwCaptureStatus.Starting => ThemeBrush.Pick("C_88CCFF"),
+        EtwCaptureStatus.ElevationDeclined or EtwCaptureStatus.Disconnected => ThemeBrush.Pick("C_FFB347"),
+        EtwCaptureStatus.Failed => ThemeBrush.Pick("C_FF6666"),
+        _ => ThemeBrush.Pick("C_888888")
     };
 
     public GeneralViewModel GeneralVm { get; }
@@ -220,6 +222,8 @@ public partial class MainViewModel : ObservableObject, IDisposable
             Services.WindowsRelease.FetchAsync,
             BuildDiagnosticSnapshot);
         SettingsVm = new SettingsViewModel(_configService, mode => RequestOpenWizard?.Invoke(mode));
+        // 主题切换后，所有按状态返回颜色刷一遍（状态点、状态卡等）
+        ThemeService.Changed += _ => OnPropertyChanged(string.Empty);
         GeneralVm.PreferencesChanged += OnGeneralPreferencesChanged;
         SettingsVm.PreferencesChanged += OnSettingsPreferencesChanged;
         AboutVm.PreferencesChanged += OnAboutPreferencesChanged;

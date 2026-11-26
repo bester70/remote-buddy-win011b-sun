@@ -18,8 +18,8 @@
                 <LinearDoubleKeyFrame KeyTime="0:0:0.26" Value="1"/>
             </DoubleAnimationUsingKeyFrames>
             <ColorAnimationUsingKeyFrames Storyboard.TargetProperty="(Control.BorderBrush).(SolidColorBrush.Color)">
-                <DiscreteColorKeyFrame KeyTime="0:0:0" Value="{DynamicResource Col_4DA6FF}"/>
-                <DiscreteColorKeyFrame KeyTime="0:0:0.26" Value="{DynamicResource Col_4DA6FF}"/>
+                <DiscreteColorKeyFrame KeyTime="0:0:0" Value="#4F63E0"/>
+                <DiscreteColorKeyFrame KeyTime="0:0:0.26" Value="#4F63E0"/>
             </ColorAnimationUsingKeyFrames>
         </Storyboard>
 
@@ -30,21 +30,21 @@
             <Setter Property="Cursor" Value="Hand"/>
             <Style.Triggers>
                 <Trigger Property="Tag" Value="True">
-                    <Setter Property="Background" Value="{StaticResource C_007ACC}"/>
-                    <Setter Property="BorderBrush" Value="{StaticResource C_0098FF}"/>
-                    <Setter Property="Foreground" Value="{StaticResource C_FFFFFF}"/>
+                    <Setter Property="Background" Value="{DynamicResource C_007ACC}"/>
+                    <Setter Property="BorderBrush" Value="{DynamicResource C_0098FF}"/>
+                    <Setter Property="Foreground" Value="{DynamicResource C_FFFFFF}"/>
                 </Trigger>
                 <Trigger Property="Tag" Value="False">
-                    <Setter Property="Background" Value="{StaticResource C_2D3036}"/>
-                    <Setter Property="BorderBrush" Value="{StaticResource C_3E4249}"/>
-                    <Setter Property="Foreground" Value="{StaticResource C_CCCCCC}"/>
+                    <Setter Property="Background" Value="{DynamicResource C_2D3036}"/>
+                    <Setter Property="BorderBrush" Value="{DynamicResource C_3E4249}"/>
+                    <Setter Property="Foreground" Value="{DynamicResource C_CCCCCC}"/>
                 </Trigger>
             </Style.Triggers>
         </Style>
 
         <DataTemplate x:Key="GestureEditor">
             <StackPanel Margin="0,10,0,0">
-                <TextBlock Text="{Binding Help}" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                <TextBlock Text="{Binding Help}" Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,0,0,12"/>
                 <ComboBox ItemsSource="{Binding AvailableActions}" SelectedItem="{Binding Action, Mode=TwoWay}"
                           AutomationProperties.Name="动作类型" Margin="0,0,0,12">
                     <ComboBox.ItemTemplate>
@@ -54,7 +54,7 @@
                     </ComboBox.ItemTemplate>
                 </ComboBox>
                 <StackPanel Visibility="{Binding Action, Converter={StaticResource EqualValueToVisibilityConverter}, ConverterParameter=KeyboardShortcut}">
-                    <TextBlock Text="键盘快捷键" Foreground="{StaticResource PrimaryTextBrush}" Margin="0,0,0,6"/>
+                    <TextBlock Text="键盘快捷键" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,6"/>
                     <DockPanel Margin="0,0,0,8">
                         <ToggleButton DockPanel.Dock="Right" Margin="8,0,0,0" Padding="8,5" ToolTip="按 Esc 取消录制（支持独立 RAlt / RCtrl / 组合键）"
                                       InputMethod.IsInputMethodEnabled="False"
@@ -75,14 +75,14 @@
                         <TextBox Text="{Binding Shortcut, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
                                  AutomationProperties.Name="键盘快捷键" Padding="8,5"/>
                     </DockPanel>
-                    <TextBlock Text="{Binding ShortcutValidationError}" Foreground="{StaticResource C_FF6666}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,8"
+                    <TextBlock Text="{Binding ShortcutValidationError}" Foreground="{DynamicResource C_FF6666}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,8"
                                Visibility="{Binding HasShortcutError, Converter={StaticResource BoolToVisibilityConverter}}"/>
-                    <TextBlock Text="常用按键与组合快捷键" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                    <TextBlock Text="常用按键与组合快捷键" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,4"/>
                     <ComboBox ItemsSource="{x:Static vm:MappingGestureViewModel.ShortcutPresets}" DisplayMemberPath="Key"
                               SelectionChanged="ApplyShortcutPreset" AutomationProperties.Name="常用快捷键"/>
                 </StackPanel>
                 <StackPanel Visibility="{Binding Action, Converter={StaticResource EqualValueToVisibilityConverter}, ConverterParameter=MediaControl}">
-                    <TextBlock Text="媒体操作" Foreground="{StaticResource PrimaryTextBrush}" Margin="0,0,0,6"/>
+                    <TextBlock Text="媒体操作" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,6"/>
                     <ComboBox ItemsSource="{x:Static vm:MappingGestureViewModel.AvailableMediaCommands}"
                               SelectedItem="{Binding Media, Mode=TwoWay}" AutomationProperties.Name="媒体操作">
                         <ComboBox.ItemTemplate>
@@ -93,19 +93,19 @@
                     </ComboBox>
                 </StackPanel>
                 <StackPanel Visibility="{Binding Action, Converter={StaticResource EqualValueToVisibilityConverter}, ConverterParameter=TextSnippet}">
-                    <TextBlock Text="常用短语" Foreground="{StaticResource PrimaryTextBrush}" Margin="0,0,0,6"/>
+                    <TextBlock Text="常用短语" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,6"/>
                     <TextBox Text="{Binding Text, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
                              AutomationProperties.Name="常用短语" TextWrapping="Wrap" AcceptsReturn="True" MinHeight="65" Padding="8,5"/>
                 </StackPanel>
                 <StackPanel Visibility="{Binding Action, Converter={StaticResource EqualValueToVisibilityConverter}, ConverterParameter=ContinuousRepeat}">
-                    <Border Background="{StaticResource C_1E2024}" BorderBrush="{StaticResource BorderColorBrush}" BorderThickness="1" CornerRadius="6" Padding="12,10" Margin="0,4,0,0">
+                    <Border Background="{DynamicResource C_1E2024}" BorderBrush="{DynamicResource BorderColorBrush}" BorderThickness="1" CornerRadius="6" Padding="12,10" Margin="0,4,0,0">
                         <TextBlock Text="🔄 持续连发模式：按住此键时将以约 100 毫秒间隔重复触发【单击】动作，松开即停。"
-                                   Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="Wrap"/>
+                                   Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap"/>
                     </Border>
-                    <Border Background="{StaticResource C_3D2E18}" BorderBrush="{StaticResource C_8A5A1A}" BorderThickness="1" CornerRadius="6" Padding="10,8" Margin="0,8,0,0"
+                    <Border Background="{DynamicResource C_3D2E18}" BorderBrush="{DynamicResource C_8A5A1A}" BorderThickness="1" CornerRadius="6" Padding="10,8" Margin="0,8,0,0"
                             Visibility="{Binding ShowRepeatNeedsClickWarning, Converter={StaticResource BoolToVisibilityConverter}}">
                         <TextBlock Text="⚠️ 当前未配置【单击】动作，持续连发不会触发任何操作。请先为【单击】设置快捷键、媒体控制或短语。"
-                                   Foreground="{StaticResource C_FFB347}" FontSize="12" TextWrapping="Wrap"/>
+                                   Foreground="{DynamicResource C_FFB347}" FontSize="12" TextWrapping="Wrap"/>
                     </Border>
                 </StackPanel>
             </StackPanel>
@@ -119,12 +119,12 @@
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <StackPanel>
-                <TextBlock Text="按键映射" FontSize="22" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}"/>
-                <TextBlock Text="{Binding DeviceNote}" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                <TextBlock Text="按键映射" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                <TextBlock Text="{Binding DeviceNote}" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,4,0,0" TextWrapping="Wrap"/>
             </StackPanel>
             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center"
                         Visibility="{Binding HasDevices, Converter={StaticResource BoolToVisibilityConverter}}">
-                <TextBlock Text="遥控器" Foreground="{StaticResource SecondaryTextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <TextBlock Text="遥控器" Foreground="{DynamicResource SecondaryTextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
                 <ComboBox x:Name="DeviceSelectorComboBox"
                           ItemsSource="{Binding Devices}" SelectedItem="{Binding SelectedDevice}" DisplayMemberPath="Name"
                           Width="170" Margin="0,0,14,0"
@@ -139,12 +139,12 @@
                         </Style>
                     </ComboBox.ItemContainerStyle>
                 </ComboBox>
-                <CheckBox Content="启用自定义按键" IsChecked="{Binding CustomMappingEnabled}" Foreground="{StaticResource PrimaryTextBrush}" VerticalAlignment="Center"/>
+                <CheckBox Content="启用自定义按键" IsChecked="{Binding CustomMappingEnabled}" Foreground="{DynamicResource PrimaryTextBrush}" VerticalAlignment="Center"/>
             </StackPanel>
         </Grid>
 
         <!-- Bottom Footer: RawInput Status & Selection Lock & Reset Defaults -->
-        <Border DockPanel.Dock="Bottom" Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource BorderColorBrush}" BorderThickness="1" CornerRadius="8" Padding="16,12" Margin="0,16,0,0"
+        <Border DockPanel.Dock="Bottom" Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource BorderColorBrush}" BorderThickness="1" CornerRadius="8" Padding="16,12" Margin="0,16,0,0"
                 Visibility="{Binding HasDevices, Converter={StaticResource BoolToVisibilityConverter}}">
             <Grid>
                 <Grid.ColumnDefinitions>
@@ -152,12 +152,12 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <WrapPanel VerticalAlignment="Center" Margin="0,0,12,0">
-                    <TextBlock Text="按实体遥控器查看按键反馈" Foreground="{StaticResource SecondaryTextBrush}" FontSize="13" Margin="0,0,14,0"/>
+                    <TextBlock Text="按实体遥控器查看按键反馈" Foreground="{DynamicResource SecondaryTextBrush}" FontSize="13" Margin="0,0,14,0"/>
                     <CheckBox Content="锁定当前按键" ToolTip="按实体键时不自动切换选择" IsChecked="{Binding IsMappingSelectionLocked}"
-                              Foreground="{StaticResource SecondaryTextBrush}" VerticalAlignment="Center"/>
+                              Foreground="{DynamicResource SecondaryTextBrush}" VerticalAlignment="Center"/>
                 </WrapPanel>
                 <Button Grid.Column="1" Content="恢复所有按键的默认映射" Padding="12,6" VerticalAlignment="Center"
-                        Background="{StaticResource C_382326}" BorderBrush="{StaticResource C_D07578}" Foreground="{StaticResource C_FFD0D0}"
+                        Background="{DynamicResource C_382326}" BorderBrush="{DynamicResource C_D07578}" Foreground="{DynamicResource C_FFD0D0}"
                         Click="ConfirmResetAllMappings"/>
             </Grid>
         </Border>
@@ -165,13 +165,13 @@
         <!-- Workspace / Empty State Wrapper -->
         <Grid>
             <!-- Empty State Card when no remotes are configured -->
-            <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource BorderColorBrush}" BorderThickness="1" Padding="36" CornerRadius="8" VerticalAlignment="Center"
+            <Border Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource BorderColorBrush}" BorderThickness="1" Padding="36" CornerRadius="8" VerticalAlignment="Center"
                     Visibility="{Binding HasDevices, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=Inverse}">
                 <StackPanel HorizontalAlignment="Center" MaxWidth="420">
                     <TextBlock Text="🎮" FontSize="40" HorizontalAlignment="Center" Margin="0,0,0,12"/>
-                    <TextBlock Text="尚未配置遥控器" FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}" HorizontalAlignment="Center" Margin="0,0,0,8"/>
-                    <TextBlock Text="请先添加并配对蓝牙遥控器，完成后即可在此为每个实体按键独立设置单击、长按和双击快捷动作。" FontSize="13" Foreground="{StaticResource SecondaryTextBrush}" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" Margin="0,0,0,20"/>
-                    <Button Content="➕ 添加遥控器" Padding="18,9" Background="{StaticResource AccentButtonBrush}" HorizontalAlignment="Center"
+                    <TextBlock Text="尚未配置遥控器" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                    <TextBlock Text="请先添加并配对蓝牙遥控器，完成后即可在此为每个实体按键独立设置单击、长按和双击快捷动作。" FontSize="13" Foreground="{DynamicResource SecondaryTextBrush}" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" Margin="0,0,0,20"/>
+                    <Button Content="➕ 添加遥控器" Padding="18,9" Background="{DynamicResource AccentButtonBrush}" HorizontalAlignment="Center"
                             Command="{Binding AddDeviceCommand}"/>
                 </StackPanel>
             </Border>
@@ -185,14 +185,14 @@
             </Grid.ColumnDefinitions>
 
             <!-- Left Column: Visual Remote & Button Selector -->
-            <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource BorderColorBrush}" BorderThickness="1" CornerRadius="8" Padding="14">
+            <Border Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource BorderColorBrush}" BorderThickness="1" CornerRadius="8" Padding="14">
                 <DockPanel>
                     <StackPanel DockPanel.Dock="Top" Margin="0,0,0,10">
-                        <TextBlock Text="实体遥控器按键" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}" Margin="0,0,0,6"/>
+                        <TextBlock Text="实体遥控器按键" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,6"/>
                         <WrapPanel>
-                            <TextBlock Text="● 已配置" Foreground="{StaticResource C_83D8C4}" Margin="0,0,10,0"/>
-                            <TextBlock Text="● 未配置" Foreground="{StaticResource C_AAB1BE}" Margin="0,0,10,0"/>
-                            <TextBlock Text="● 当前选择" Foreground="{StaticResource C_88C5FF}"/>
+                            <TextBlock Text="● 已配置" Foreground="{DynamicResource C_83D8C4}" Margin="0,0,10,0"/>
+                            <TextBlock Text="● 未配置" Foreground="{DynamicResource C_AAB1BE}" Margin="0,0,10,0"/>
+                            <TextBlock Text="● 当前选择" Foreground="{DynamicResource C_88C5FF}"/>
                         </WrapPanel>
                     </StackPanel>
 
@@ -207,9 +207,9 @@
                                             <ScaleTransform/>
                                         </Setter.Value>
                                     </Setter>
-                                    <Setter Property="Background" Value="{StaticResource C_292D35}"/>
-                                    <Setter Property="BorderBrush" Value="{StaticResource C_455060}"/>
-                                    <Setter Property="Foreground" Value="{StaticResource C_AAB1BE}"/>
+                                    <Setter Property="Background" Value="{DynamicResource C_292D35}"/>
+                                    <Setter Property="BorderBrush" Value="{DynamicResource C_455060}"/>
+                                    <Setter Property="Foreground" Value="{DynamicResource C_AAB1BE}"/>
                                     <Setter Property="AutomationProperties.ItemStatus">
                                         <Setter.Value>
                                             <MultiBinding Converter="{StaticResource MappingButtonStatusConverter}">
@@ -223,26 +223,26 @@
                                     </Setter>
                                     <Style.Triggers>
                                         <Trigger Property="AutomationProperties.ItemStatus" Value="已配置">
-                                            <Setter Property="Background" Value="{StaticResource C_203C3A}"/>
-                                            <Setter Property="BorderBrush" Value="{StaticResource C_41776B}"/>
-                                            <Setter Property="Foreground" Value="{StaticResource C_C1F4E7}"/>
+                                            <Setter Property="Background" Value="{DynamicResource C_203C3A}"/>
+                                            <Setter Property="BorderBrush" Value="{DynamicResource C_41776B}"/>
+                                            <Setter Property="Foreground" Value="{DynamicResource C_C1F4E7}"/>
                                         </Trigger>
                                         <Trigger Property="AutomationProperties.ItemStatus" Value="当前选择">
-                                            <Setter Property="Background" Value="{StaticResource C_1D4E7C}"/>
-                                            <Setter Property="BorderBrush" Value="{StaticResource C_88C5FF}"/>
+                                            <Setter Property="Background" Value="{DynamicResource C_1D4E7C}"/>
+                                            <Setter Property="BorderBrush" Value="{DynamicResource C_88C5FF}"/>
                                             <Setter Property="BorderThickness" Value="2"/>
-                                            <Setter Property="Foreground" Value="{StaticResource C_FFFFFF}"/>
+                                            <Setter Property="Foreground" Value="{DynamicResource C_FFFFFF}"/>
                                         </Trigger>
                                         <Trigger Property="AutomationProperties.ItemStatus" Value="语音键">
-                                            <Setter Property="Background" Value="{StaticResource C_223344}"/>
-                                            <Setter Property="BorderBrush" Value="{StaticResource C_466A8D}"/>
-                                            <Setter Property="Foreground" Value="{StaticResource C_A9D7FF}"/>
+                                            <Setter Property="Background" Value="{DynamicResource C_223344}"/>
+                                            <Setter Property="BorderBrush" Value="{DynamicResource C_466A8D}"/>
+                                            <Setter Property="Foreground" Value="{DynamicResource C_A9D7FF}"/>
                                         </Trigger>
                                     </Style.Triggers>
                                 </Style>
                             </StackPanel.Resources>
                             <!-- 1. Xiaomi Remote Control Body -->
-                            <Border Background="{StaticResource C_242629}" BorderBrush="{StaticResource C_3E4249}" BorderThickness="1" CornerRadius="28" Padding="14,10" Width="210"
+                            <Border Background="{DynamicResource C_242629}" BorderBrush="{DynamicResource C_3E4249}" BorderThickness="1" CornerRadius="28" Padding="14,10" Width="210"
                                     Visibility="{Binding IsXiaomi, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <StackPanel>
                                     <!-- Top Row: Power & Voice -->
@@ -259,7 +259,7 @@
                                     </Grid>
 
                                     <!-- Directional Ring (D-Pad) -->
-                                    <Border Background="{StaticResource C_1C1D20}" BorderBrush="{StaticResource C_383B42}" BorderThickness="1" CornerRadius="64" Width="128" Height="128" Margin="0,0,0,8">
+                                    <Border Background="{DynamicResource C_1C1D20}" BorderBrush="{DynamicResource C_383B42}" BorderThickness="1" CornerRadius="64" Width="128" Height="128" Margin="0,0,0,8">
                                         <Grid>
                                             <Button Content="▲" Tag="Up" Click="SelectRemoteButton"
                                                     HorizontalAlignment="Center" VerticalAlignment="Top" Width="38" Height="30" Margin="0,5,0,0"/>
@@ -296,11 +296,11 @@
                                 </StackPanel>
                             </Border>
                             <!-- 2. Google Chromecast G9N9N Remote Body -->
-                            <Border Background="{StaticResource C_242629}" BorderBrush="{StaticResource C_3E4249}" BorderThickness="1" CornerRadius="28" Padding="14,10" Width="210"
+                            <Border Background="{DynamicResource C_242629}" BorderBrush="{DynamicResource C_3E4249}" BorderThickness="1" CornerRadius="28" Padding="14,10" Width="210"
                                     Visibility="{Binding IsG9N9NLayout, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <StackPanel>
                                     <!-- Directional Ring (D-Pad) -->
-                                    <Border Background="{StaticResource C_1C1D20}" BorderBrush="{StaticResource C_383B42}" BorderThickness="1" CornerRadius="64" Width="128" Height="128" Margin="0,0,0,8">
+                                    <Border Background="{DynamicResource C_1C1D20}" BorderBrush="{DynamicResource C_383B42}" BorderThickness="1" CornerRadius="64" Width="128" Height="128" Margin="0,0,0,8">
                                         <Grid>
                                             <Button Content="▲" Tag="Up" Click="SelectRemoteButton"
                                                     HorizontalAlignment="Center" VerticalAlignment="Top" Width="38" Height="30" Margin="0,5,0,0"/>
@@ -371,11 +371,11 @@
                             </Border>
 
                             <!-- 2b. Google TV Streamer (GY3LE) Remote Body -->
-                            <Border Background="{StaticResource C_242629}" BorderBrush="{StaticResource C_3E4249}" BorderThickness="1" CornerRadius="28" Padding="14,10" Width="210"
+                            <Border Background="{DynamicResource C_242629}" BorderBrush="{DynamicResource C_3E4249}" BorderThickness="1" CornerRadius="28" Padding="14,10" Width="210"
                                     Visibility="{Binding IsGY3LELayout, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <StackPanel>
                                     <!-- Directional Ring (D-Pad) -->
-                                    <Border Background="{StaticResource C_1C1D20}" BorderBrush="{StaticResource C_383B42}" BorderThickness="1" CornerRadius="64" Width="128" Height="128" Margin="0,0,0,8">
+                                    <Border Background="{DynamicResource C_1C1D20}" BorderBrush="{DynamicResource C_383B42}" BorderThickness="1" CornerRadius="64" Width="128" Height="128" Margin="0,0,0,8">
                                         <Grid>
                                             <Button Content="▲" Tag="Up" Click="SelectRemoteButton"
                                                     HorizontalAlignment="Center" VerticalAlignment="Top" Width="38" Height="30" Margin="0,5,0,0"/>
@@ -445,7 +445,7 @@
                             </Border>
 
                             <!-- 3. T1 Remote Control Body -->
-                            <Border Background="{StaticResource C_242629}" BorderBrush="{StaticResource C_3E4249}" BorderThickness="1" CornerRadius="28" Padding="14,10" Width="210"
+                            <Border Background="{DynamicResource C_242629}" BorderBrush="{DynamicResource C_3E4249}" BorderThickness="1" CornerRadius="28" Padding="14,10" Width="210"
                                     Visibility="{Binding IsT1, Converter={StaticResource BoolToVisibilityConverter}}">
                                 <StackPanel>
                                     <!-- Top Row: Power & Voice -->
@@ -492,8 +492,8 @@
                                     </Grid>
 
                                     <!-- Passthrough Notice Card -->
-                                    <Border Background="{StaticResource C_1C1E22}" BorderBrush="{StaticResource C_333740}" BorderThickness="1" CornerRadius="6" Padding="8,6" Margin="2,4,2,0">
-                                        <TextBlock Text="ℹ️ OK、方向键与背面全键盘保持系统原生输入" FontSize="11" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="Wrap" TextAlignment="Center"/>
+                                    <Border Background="{DynamicResource C_1C1E22}" BorderBrush="{DynamicResource C_333740}" BorderThickness="1" CornerRadius="6" Padding="8,6" Margin="2,4,2,0">
+                                        <TextBlock Text="ℹ️ OK、方向键与背面全键盘保持系统原生输入" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap" TextAlignment="Center"/>
                                     </Border>
                                 </StackPanel>
                             </Border>
@@ -503,11 +503,11 @@
                 </DockPanel>
             </Border>
 
-            <Border Grid.Column="2" Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource BorderColorBrush}" BorderThickness="1" CornerRadius="8" Padding="16">
+            <Border Grid.Column="2" Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource BorderColorBrush}" BorderThickness="1" CornerRadius="8" Padding="16">
                 <DockPanel>
                     <!-- Top: Button Quick Select & Clear -->
                     <StackPanel DockPanel.Dock="Top" Margin="0,0,0,12">
-                        <TextBlock Text="按键快速选择" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}" Margin="0,0,0,6"/>
+                        <TextBlock Text="按键快速选择" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,6"/>
                         <DockPanel>
                             <Button DockPanel.Dock="Right" Content="清除当前按键" Padding="10,6" Margin="8,0,0,0"
                                     Command="{Binding ClearSelectedMappingCommand}"/>
@@ -517,13 +517,13 @@
                     </StackPanel>
 
                     <!-- Status Bar: Displays single click, long press, double click current values at a glance -->
-                    <Border DockPanel.Dock="Top" Background="{StaticResource C_24262A}" BorderBrush="{StaticResource BorderColorBrush}" BorderThickness="1" CornerRadius="6" Padding="10,8" Margin="0,0,0,12">
+                    <Border DockPanel.Dock="Top" Background="{DynamicResource C_24262A}" BorderBrush="{DynamicResource BorderColorBrush}" BorderThickness="1" CornerRadius="6" Padding="10,8" Margin="0,0,0,12">
                         <Grid>
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
-                            <TextBlock Grid.Row="0" Text="当前按键设置状态 (一览)：" FontSize="11" Foreground="{StaticResource SecondaryTextBrush}" Margin="2,0,0,6"/>
+                            <TextBlock Grid.Row="0" Text="当前按键设置状态 (一览)：" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" Margin="2,0,0,6"/>
                             <Grid Grid.Row="1">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*"/>
@@ -534,10 +534,10 @@
                                 </Grid.ColumnDefinitions>
 
                                 <!-- Single Click Status Chip -->
-                                <Border Grid.Column="0" Background="{StaticResource C_1D1F23}" BorderBrush="{StaticResource BorderColorBrush}" BorderThickness="1" CornerRadius="4" Padding="6,5"
+                                <Border Grid.Column="0" Background="{DynamicResource C_1D1F23}" BorderBrush="{DynamicResource BorderColorBrush}" BorderThickness="1" CornerRadius="4" Padding="6,5"
                                         Cursor="Hand" ToolTip="点击切换到单击设置" MouseLeftButtonDown="SelectSingleClickFromStatus">
                                     <StackPanel>
-                                        <TextBlock Text="👆 单击" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}"/>
+                                        <TextBlock Text="👆 单击" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}"/>
                                         <TextBlock Text="{Binding SelectedMapping.SingleClickSummary, FallbackValue='未配置'}"
                                                    FontSize="11" Margin="0,3,0,0" TextTrimming="CharacterEllipsis"
                                                    Foreground="{Binding SelectedMapping.SingleClick.IsConfigured, Converter={StaticResource BoolToConfiguredBrushConverter}}"/>
@@ -545,10 +545,10 @@
                                 </Border>
 
                                 <!-- Long Press Status Chip -->
-                                <Border Grid.Column="2" Background="{StaticResource C_1D1F23}" BorderBrush="{StaticResource BorderColorBrush}" BorderThickness="1" CornerRadius="4" Padding="6,5"
+                                <Border Grid.Column="2" Background="{DynamicResource C_1D1F23}" BorderBrush="{DynamicResource BorderColorBrush}" BorderThickness="1" CornerRadius="4" Padding="6,5"
                                         Cursor="Hand" ToolTip="点击切换到长按设置" MouseLeftButtonDown="SelectLongPressFromStatus">
                                     <StackPanel>
-                                        <TextBlock Text="⏱️ 长按" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}"/>
+                                        <TextBlock Text="⏱️ 长按" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}"/>
                                         <TextBlock Text="{Binding SelectedMapping.LongPressSummary, FallbackValue='未配置'}"
                                                    FontSize="11" Margin="0,3,0,0" TextTrimming="CharacterEllipsis"
                                                    Foreground="{Binding SelectedMapping.LongPress.IsConfigured, Converter={StaticResource BoolToConfiguredBrushConverter}}"/>
@@ -556,10 +556,10 @@
                                 </Border>
 
                                 <!-- Double Click Status Chip -->
-                                <Border Grid.Column="4" Background="{StaticResource C_1D1F23}" BorderBrush="{StaticResource BorderColorBrush}" BorderThickness="1" CornerRadius="4" Padding="6,5"
+                                <Border Grid.Column="4" Background="{DynamicResource C_1D1F23}" BorderBrush="{DynamicResource BorderColorBrush}" BorderThickness="1" CornerRadius="4" Padding="6,5"
                                         Cursor="Hand" ToolTip="点击切换到双击设置" MouseLeftButtonDown="SelectDoubleClickFromStatus">
                                     <StackPanel>
-                                        <TextBlock Text="✌️ 双击" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}"/>
+                                        <TextBlock Text="✌️ 双击" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}"/>
                                         <TextBlock Text="{Binding SelectedMapping.DoubleClickSummary, FallbackValue='未配置'}"
                                                    FontSize="11" Margin="0,3,0,0" TextTrimming="CharacterEllipsis"
                                                    Foreground="{Binding SelectedMapping.DoubleClick.IsConfigured, Converter={StaticResource BoolToConfiguredBrushConverter}}"/>

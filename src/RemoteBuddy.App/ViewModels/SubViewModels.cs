@@ -6,6 +6,8 @@ using System.ComponentModel;
 using System.Reflection;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using System.Windows.Media;
+using RemoteBuddy.App.Converters;
 using RemoteBuddy.App.Services;
 using RemoteBuddy.Core.Bluetooth;
 using RemoteBuddy.Core.Config;
@@ -1101,12 +1103,12 @@ public partial class IntegrationsViewModel : ObservableObject
         _ => "虚拟音频设备未就绪"
     };
 
-    public string VirtualCableStatusBrush => _driverStatus switch
+    public Brush VirtualCableStatusBrush => _driverStatus switch
     {
-        DriverReadinessStatus.Ready when _cableOutputStatus is CableOutputReadiness.Disabled or CableOutputReadiness.Missing => "#FFB347",
-        DriverReadinessStatus.Ready => "#00CC66",
-        DriverReadinessStatus.Disabled or DriverReadinessStatus.RebootRequired => "#FFB347",
-        _ => "#FF6666"
+        DriverReadinessStatus.Ready when _cableOutputStatus is CableOutputReadiness.Disabled or CableOutputReadiness.Missing => ThemeBrush.Pick("C_FFB347"),
+        DriverReadinessStatus.Ready => ThemeBrush.Pick("C_00CC66"),
+        DriverReadinessStatus.Disabled or DriverReadinessStatus.RebootRequired => ThemeBrush.Pick("C_FFB347"),
+        _ => ThemeBrush.Pick("C_FF6666")
     };
 
     private readonly Action<WizardMode>? _openWizard;
@@ -1180,28 +1182,28 @@ public partial class EnvironmentViewModel : ObservableObject
         _ => "初始化失败"
     };
 
-    public string DriverStatusBadgeColor => DriverStatus switch
+    public Brush DriverStatusBadgeColor => DriverStatus switch
     {
-        DriverReadinessStatus.Ready when CableOutputStatus is CableOutputReadiness.Disabled or CableOutputReadiness.Missing => "#FFB347",
-        DriverReadinessStatus.Ready => "#44FF88",
-        DriverReadinessStatus.Disabled or DriverReadinessStatus.RebootRequired => "#FFB347",
-        _ => "#FF6666"
+        DriverReadinessStatus.Ready when CableOutputStatus is CableOutputReadiness.Disabled or CableOutputReadiness.Missing => ThemeBrush.Pick("C_FFB347"),
+        DriverReadinessStatus.Ready => ThemeBrush.Pick("C_44FF88"),
+        DriverReadinessStatus.Disabled or DriverReadinessStatus.RebootRequired => ThemeBrush.Pick("C_FFB347"),
+        _ => ThemeBrush.Pick("C_FF6666")
     };
 
-    public string DriverStatusBadgeBgColor => DriverStatus switch
+    public Brush DriverStatusBadgeBgColor => DriverStatus switch
     {
-        DriverReadinessStatus.Ready when CableOutputStatus is CableOutputReadiness.Disabled or CableOutputReadiness.Missing => "#3D2E18",
-        DriverReadinessStatus.Ready => "#1C3827",
-        DriverReadinessStatus.Disabled or DriverReadinessStatus.RebootRequired => "#3D2E18",
-        _ => "#3D1818"
+        DriverReadinessStatus.Ready when CableOutputStatus is CableOutputReadiness.Disabled or CableOutputReadiness.Missing => ThemeBrush.Pick("C_3D2E18"),
+        DriverReadinessStatus.Ready => ThemeBrush.Pick("C_1C3827"),
+        DriverReadinessStatus.Disabled or DriverReadinessStatus.RebootRequired => ThemeBrush.Pick("C_3D2E18"),
+        _ => ThemeBrush.Pick("C_382326")
     };
 
-    public string DriverStatusBadgeBorderColor => DriverStatus switch
+    public Brush DriverStatusBadgeBorderColor => DriverStatus switch
     {
-        DriverReadinessStatus.Ready when CableOutputStatus is CableOutputReadiness.Disabled or CableOutputReadiness.Missing => "#8A5A1A",
-        DriverReadinessStatus.Ready => "#2D6A42",
-        DriverReadinessStatus.Disabled or DriverReadinessStatus.RebootRequired => "#8A5A1A",
-        _ => "#8A2D2D"
+        DriverReadinessStatus.Ready when CableOutputStatus is CableOutputReadiness.Disabled or CableOutputReadiness.Missing => ThemeBrush.Pick("C_8A5A1A"),
+        DriverReadinessStatus.Ready => ThemeBrush.Pick("C_2D6A42"),
+        DriverReadinessStatus.Disabled or DriverReadinessStatus.RebootRequired => ThemeBrush.Pick("C_8A5A1A"),
+        _ => ThemeBrush.Pick("C_FF6666")
     };
 
     [ObservableProperty]
@@ -1224,31 +1226,31 @@ public partial class EnvironmentViewModel : ObservableObject
         _ => "待机"
     };
 
-    public string EtwStatusBadgeColor => EtwStatus switch
+    public Brush EtwStatusBadgeColor => EtwStatus switch
     {
-        EtwCaptureStatus.RunningInProcess or EtwCaptureStatus.RunningElevatedWorker => "#44FF88",
-        EtwCaptureStatus.Starting => "#88CCFF",
-        EtwCaptureStatus.ElevationDeclined or EtwCaptureStatus.Disconnected => "#FFB347",
-        EtwCaptureStatus.Failed => "#FF6666",
-        _ => "#AAB1BE"
+        EtwCaptureStatus.RunningInProcess or EtwCaptureStatus.RunningElevatedWorker => ThemeBrush.Pick("C_44FF88"),
+        EtwCaptureStatus.Starting => ThemeBrush.Pick("C_88CCFF"),
+        EtwCaptureStatus.ElevationDeclined or EtwCaptureStatus.Disconnected => ThemeBrush.Pick("C_FFB347"),
+        EtwCaptureStatus.Failed => ThemeBrush.Pick("C_FF6666"),
+        _ => ThemeBrush.Pick("C_AAB1BE")
     };
 
-    public string EtwStatusBadgeBgColor => EtwStatus switch
+    public Brush EtwStatusBadgeBgColor => EtwStatus switch
     {
-        EtwCaptureStatus.RunningInProcess or EtwCaptureStatus.RunningElevatedWorker => "#1C3827",
-        EtwCaptureStatus.Starting => "#1E2836",
-        EtwCaptureStatus.ElevationDeclined or EtwCaptureStatus.Disconnected => "#3D2E18",
-        EtwCaptureStatus.Failed => "#3D1818",
-        _ => "#25272B"
+        EtwCaptureStatus.RunningInProcess or EtwCaptureStatus.RunningElevatedWorker => ThemeBrush.Pick("C_1C3827"),
+        EtwCaptureStatus.Starting => ThemeBrush.Pick("C_223344"),
+        EtwCaptureStatus.ElevationDeclined or EtwCaptureStatus.Disconnected => ThemeBrush.Pick("C_3D2E18"),
+        EtwCaptureStatus.Failed => ThemeBrush.Pick("C_382326"),
+        _ => ThemeBrush.Pick("C_2D2D30")
     };
 
-    public string EtwStatusBadgeBorderColor => EtwStatus switch
+    public Brush EtwStatusBadgeBorderColor => EtwStatus switch
     {
-        EtwCaptureStatus.RunningInProcess or EtwCaptureStatus.RunningElevatedWorker => "#2D6A42",
-        EtwCaptureStatus.Starting => "#385373",
-        EtwCaptureStatus.ElevationDeclined or EtwCaptureStatus.Disconnected => "#8A5A1A",
-        EtwCaptureStatus.Failed => "#8A2D2D",
-        _ => "#3E4249"
+        EtwCaptureStatus.RunningInProcess or EtwCaptureStatus.RunningElevatedWorker => ThemeBrush.Pick("C_2D6A42"),
+        EtwCaptureStatus.Starting => ThemeBrush.Pick("C_466A8D"),
+        EtwCaptureStatus.ElevationDeclined or EtwCaptureStatus.Disconnected => ThemeBrush.Pick("C_8A5A1A"),
+        EtwCaptureStatus.Failed => ThemeBrush.Pick("C_FF6666"),
+        _ => ThemeBrush.Pick("C_3E4249")
     };
 
     public string EtwStatusDescription => EtwStatus switch
@@ -1281,11 +1283,11 @@ public partial class EnvironmentViewModel : ObservableObject
 
     public string AdminStatusBadgeText => IsAdministrator ? "已就绪" : "未获取 (建议提权)";
 
-    public string AdminStatusBadgeColor => IsAdministrator ? "#44FF88" : "#FFB347";
+    public Brush AdminStatusBadgeColor => IsAdministrator ? ThemeBrush.Pick("C_44FF88") : ThemeBrush.Pick("C_FFB347");
 
-    public string AdminStatusBadgeBgColor => IsAdministrator ? "#1C3827" : "#3D2E18";
+    public Brush AdminStatusBadgeBgColor => IsAdministrator ? ThemeBrush.Pick("C_1C3827") : ThemeBrush.Pick("C_3D2E18");
 
-    public string AdminStatusBadgeBorderColor => IsAdministrator ? "#2D6A42" : "#8A5A1A";
+    public Brush AdminStatusBadgeBorderColor => IsAdministrator ? ThemeBrush.Pick("C_2D6A42") : ThemeBrush.Pick("C_8A5A1A");
 
     public string AdminStatusDescription => IsAdministrator
         ? "程序当前已获得 Windows 管理员权限，内核 ETW 驱动参数与底层硬件事件实时捕获均处于最佳状态。"
@@ -1397,6 +1399,8 @@ public partial class SettingsViewModel : ObservableObject
             if (SetProperty(ref _theme, value))
             {
                 OnPropertyChanged(nameof(ThemeDisplay));
+                OnPropertyChanged(nameof(ThemeToggleLabel));
+                OnPropertyChanged(nameof(ThemeToggleIcon));
                 ThemeService.Apply(value);
                 _config.Update(cfg => cfg.Theme = ThemeService.Current);
                 PreferencesChanged?.Invoke();
@@ -1411,8 +1415,24 @@ public partial class SettingsViewModel : ObservableObject
         Theme = ThemeService.Normalize(theme);
     }
 
+    /// <summary>侧边栏一键切换。</summary>
+    [RelayCommand]
+    private void ToggleTheme()
+    {
+        Theme = string.Equals(_theme, ThemeService.Light, StringComparison.OrdinalIgnoreCase)
+            ? ThemeService.Dark
+            : ThemeService.Light;
+    }
+
     public string ThemeDisplay =>
         string.Equals(_theme, ThemeService.Light, StringComparison.OrdinalIgnoreCase) ? "日间" : "夜间";
+
+    /// <summary>侧边栏按钮文案：写点下去会变成什么。</summary>
+    public string ThemeToggleLabel =>
+        string.Equals(_theme, ThemeService.Light, StringComparison.OrdinalIgnoreCase) ? "切换到夜间" : "切换到日间";
+
+    public string ThemeToggleIcon =>
+        string.Equals(_theme, ThemeService.Light, StringComparison.OrdinalIgnoreCase) ? "🌙" : "☀️";
 
     [ObservableProperty]
     private string _appVersion;
@@ -1540,9 +1560,9 @@ public partial class GeneralViewModel : ObservableObject, IDisposable
         DriverReadinessStatus.RebootRequired => "需重启",
         _ => "缺少驱动"
     };
-    public string PermissionsStatusBrush => PermissionsReady ? "#44FF88" : "#FFAA33";
-    public string PermissionsBadgeBackground => PermissionsReady ? "#1C3827" : "#332200";
-    public string PermissionsBorderBrush => PermissionsReady ? "#2D6A42" : "#664400";
+    public Brush PermissionsStatusBrush => PermissionsReady ? ThemeBrush.Pick("C_44FF88") : ThemeBrush.Pick("C_FFB347");
+    public Brush PermissionsBadgeBackground => PermissionsReady ? ThemeBrush.Pick("C_1C3827") : ThemeBrush.Pick("C_2B1D00");
+    public Brush PermissionsBorderBrush => ThemeBrush.Pick("BorderColorBrush");
     public string PermissionsIcon => PermissionsReady ? "✓" : "⚠";
     public string PermissionsSummary => DriverStatus switch
     {
@@ -1558,9 +1578,9 @@ public partial class GeneralViewModel : ObservableObject, IDisposable
 
     public bool RemoteReady => _bt.IsConnected;
     public string RemoteStatusText => RemoteReady ? "已连接" : "未连接";
-    public string RemoteStatusBrush => RemoteReady ? "#44FF88" : "#FFAA33";
-    public string RemoteBadgeBackground => RemoteReady ? "#1C3827" : "#332200";
-    public string RemoteBorderBrush => RemoteReady ? "#2D6A42" : "#664400";
+    public Brush RemoteStatusBrush => RemoteReady ? ThemeBrush.Pick("C_44FF88") : ThemeBrush.Pick("C_FFB347");
+    public Brush RemoteBadgeBackground => RemoteReady ? ThemeBrush.Pick("C_1C3827") : ThemeBrush.Pick("C_2B1D00");
+    public Brush RemoteBorderBrush => ThemeBrush.Pick("BorderColorBrush");
     public string RemoteIcon => RemoteReady ? "✓" : "⚠";
     public string RemoteSummary
     {
@@ -1575,9 +1595,9 @@ public partial class GeneralViewModel : ObservableObject, IDisposable
 
     public bool IntegrationReady => !string.IsNullOrEmpty(_config.Current.InputTool.Shortcut);
     public string IntegrationStatusText => IntegrationReady ? "已配置" : "未配置";
-    public string IntegrationStatusBrush => IntegrationReady ? "#44FF88" : "#FFAA33";
-    public string IntegrationBadgeBackground => IntegrationReady ? "#1C3827" : "#332200";
-    public string IntegrationBorderBrush => IntegrationReady ? "#2D6A42" : "#664400";
+    public Brush IntegrationStatusBrush => IntegrationReady ? ThemeBrush.Pick("C_44FF88") : ThemeBrush.Pick("C_FFB347");
+    public Brush IntegrationBadgeBackground => IntegrationReady ? ThemeBrush.Pick("C_1C3827") : ThemeBrush.Pick("C_2B1D00");
+    public Brush IntegrationBorderBrush => ThemeBrush.Pick("BorderColorBrush");
     public string IntegrationIcon => IntegrationReady ? "✓" : "⚠";
     public string IntegrationSummary
     {
@@ -1609,6 +1629,7 @@ public partial class GeneralViewModel : ObservableObject, IDisposable
         _launchAtStartup = StartupService.IsLaunchAtStartupEnabled();
         _minimizeToTrayOnClose = _config.Current.MinimizeToTrayOnClose;
         _theme = ThemeService.Normalize(_config.Current.Theme);
+        ThemeService.Changed += _ => OnPropertyChanged(string.Empty);
 
         _connectionChangedHandler = (_, _, _) =>
         {
@@ -1641,6 +1662,8 @@ public partial class GeneralViewModel : ObservableObject, IDisposable
             if (SetProperty(ref _theme, value))
             {
                 OnPropertyChanged(nameof(ThemeDisplay));
+                OnPropertyChanged(nameof(ThemeToggleLabel));
+                OnPropertyChanged(nameof(ThemeToggleIcon));
                 ThemeService.Apply(value);
                 _config.Update(cfg => cfg.Theme = ThemeService.Current);
                 PreferencesChanged?.Invoke();
@@ -1651,11 +1674,27 @@ public partial class GeneralViewModel : ObservableObject, IDisposable
     public string ThemeDisplay =>
         string.Equals(_theme, ThemeService.Light, StringComparison.OrdinalIgnoreCase) ? "日间" : "夜间";
 
+    /// <summary>侧边栏按钮文案：写点下去会变成什么。</summary>
+    public string ThemeToggleLabel =>
+        string.Equals(_theme, ThemeService.Light, StringComparison.OrdinalIgnoreCase) ? "切换到夜间" : "切换到日间";
+
+    public string ThemeToggleIcon =>
+        string.Equals(_theme, ThemeService.Light, StringComparison.OrdinalIgnoreCase) ? "🌙" : "☀️";
+
     /// <summary>由界面上的「夜间 / 日间」按钮调用。</summary>
     [RelayCommand]
     private void SetTheme(string? theme)
     {
         Theme = ThemeService.Normalize(theme);
+    }
+
+    /// <summary>一键切换。</summary>
+    [RelayCommand]
+    private void ToggleTheme()
+    {
+        Theme = string.Equals(_theme, ThemeService.Light, StringComparison.OrdinalIgnoreCase)
+            ? ThemeService.Dark
+            : ThemeService.Light;
     }
 
     public void RefreshState()
@@ -1866,7 +1905,7 @@ public partial class AboutViewModel : ObservableObject
     private string _diagnosticCopyStatus = string.Empty;
 
     [ObservableProperty]
-    private string _diagnosticCopyStatusColor = "#44FF88";
+    private Brush _diagnosticCopyStatusColor = ThemeBrush.Pick("C_44FF88");
 
     public bool HasDiagnosticCopyStatus => !string.IsNullOrEmpty(DiagnosticCopyStatus);
 
@@ -1937,13 +1976,13 @@ public partial class AboutViewModel : ObservableObject
             string payload = snapshot.BuildClipboardText();
             _clipboardWriter(payload);
             AppLogger.Info(snapshot.BuildAuditLog(), "AboutViewModel");
-            DiagnosticCopyStatusColor = "#44FF88";
+            DiagnosticCopyStatusColor = ThemeBrush.Pick("C_44FF88");
             DiagnosticCopyStatus = "✓ 已复制诊断信息到剪贴板，可直接粘贴发送反馈。";
         }
         catch (Exception ex)
         {
             AppLogger.Warn($"Failed to copy diagnostic summary to clipboard: {ex.Message}", "AboutViewModel");
-            DiagnosticCopyStatusColor = "#FF6666";
+            DiagnosticCopyStatusColor = ThemeBrush.Pick("C_FF6666");
             DiagnosticCopyStatus = $"复制诊断信息失败：{ex.Message}";
         }
     }

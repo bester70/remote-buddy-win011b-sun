@@ -6,11 +6,11 @@
         xmlns:vm="clr-namespace:RemoteBuddy.App.ViewModels"
         xmlns:pages="clr-namespace:RemoteBuddy.App.Views.Pages"
         mc:Ignorable="d"
-        Title="{Binding CurrentTitle}" Height="720" Width="1020"
+        Title="{Binding CurrentTitle}" Height="640" Width="1020"
         Icon="/Resources/app.ico"
-        MinHeight="620" MinWidth="880"
+        MinHeight="560" MinWidth="880"
         WindowStartupLocation="CenterScreen"
-        Background="{StaticResource PrimaryBackgroundBrush}">
+        Background="{DynamicResource PrimaryBackgroundBrush}">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="230"/>
@@ -18,27 +18,27 @@
         </Grid.ColumnDefinitions>
 
         <!-- Sidebar Navigation -->
-        <Border Grid.Column="0" Background="{StaticResource SidebarBackgroundBrush}" BorderBrush="{StaticResource BorderColorBrush}" BorderThickness="0,0,1,0">
+        <Border Grid.Column="0" Background="{DynamicResource SidebarBackgroundBrush}" BorderBrush="{DynamicResource BorderColorBrush}" BorderThickness="0,0,1,0">
             <DockPanel LastChildFill="True">
                 <!-- App Logo & Title -->
                 <StackPanel DockPanel.Dock="Top" Margin="22,26,22,22">
-                    <TextBlock Text="Remote Buddy" FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}"/>
-                    <TextBlock Text="遥控搭子 · Windows" FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,4,0,0"/>
+                    <TextBlock Text="Remote Buddy" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                    <TextBlock Text="遥控搭子 · Windows" FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,4,0,0"/>
                 </StackPanel>
 
                 <!-- Audio Activity Bar at Bottom -->
-                <Border DockPanel.Dock="Bottom" Margin="16,10,16,16" Padding="14,12" Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource BorderColorBrush}" BorderThickness="1" CornerRadius="8">
+                <Border DockPanel.Dock="Bottom" Margin="16,10,16,16" Padding="14,12" Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource BorderColorBrush}" BorderThickness="1" CornerRadius="8">
                     <StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,8" VerticalAlignment="Center">
                             <Ellipse Width="8" Height="8" Margin="0,0,8,0"
                                      Fill="{Binding IsConnected, Converter={StaticResource BoolToBrushConverter}}"/>
-                            <TextBlock Text="{Binding ConnectedDeviceName}" FontSize="12" FontWeight="Medium" Foreground="{StaticResource PrimaryTextBrush}" TextTrimming="CharacterEllipsis" MaxWidth="150"/>
+                            <TextBlock Text="{Binding ConnectedDeviceName}" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource PrimaryTextBrush}" TextTrimming="CharacterEllipsis" MaxWidth="150"/>
                         </StackPanel>
-                        <TextBlock Text="麦克风收音电平" FontSize="11" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,0,4"/>
-                        <ProgressBar Value="{Binding CurrentAudioLevel, Mode=OneWay}" Minimum="0" Maximum="1" Height="6" Background="{StaticResource C_222222}" Foreground="{StaticResource C_00CC66}" BorderThickness="0"/>
+                        <TextBlock Text="麦克风收音电平" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,4"/>
+                        <ProgressBar Value="{Binding CurrentAudioLevel, Mode=OneWay}" Minimum="0" Maximum="1" Height="6" Background="{DynamicResource C_222222}" Foreground="{DynamicResource C_00CC66}" BorderThickness="0"/>
                         <StackPanel Orientation="Horizontal" Margin="0,8,0,0" VerticalAlignment="Center">
                             <Ellipse Width="7" Height="7" Margin="0,0,7,0" Fill="{Binding EtwIndicatorColor}"/>
-                            <TextBlock Text="{Binding EtwIndicatorText}" FontSize="11" Foreground="{StaticResource SecondaryTextBrush}" TextTrimming="CharacterEllipsis" MaxWidth="155"/>
+                            <TextBlock Text="{Binding EtwIndicatorText}" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" TextTrimming="CharacterEllipsis" MaxWidth="155"/>
                         </StackPanel>
                     </StackPanel>
                 </Border>
@@ -47,41 +47,41 @@
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="10,0">
                         <!-- Group 1: General, Permission, Remote, Integration -->
-                        <Button Content="⚙️  通用" HorizontalContentAlignment="Left" Margin="0,2" Padding="14,9"
+                        <Button Content="⚙️  通用" HorizontalContentAlignment="Left" Margin="0,2" Padding="14,9" BorderThickness="0"
                                 Background="{Binding ActivePageName, Converter={StaticResource EqualValueToBrushConverter}, ConverterParameter=General}"
                                 Command="{Binding NavigateCommand}" CommandParameter="General"/>
-                        <Button Content="🛡️  权限与驱动" HorizontalContentAlignment="Left" Margin="0,2" Padding="14,9"
+                        <Button Content="🛡️  权限与驱动" HorizontalContentAlignment="Left" Margin="0,2" Padding="14,9" BorderThickness="0"
                                 Background="{Binding ActivePageName, Converter={StaticResource EqualValueToBrushConverter}, ConverterParameter=Permissions}"
                                 Command="{Binding NavigateCommand}" CommandParameter="Permissions"/>
-                        <Button Content="📱  遥控器连接" HorizontalContentAlignment="Left" Margin="0,2" Padding="14,9"
+                        <Button Content="📱  遥控器连接" HorizontalContentAlignment="Left" Margin="0,2" Padding="14,9" BorderThickness="0"
                                 Background="{Binding ActivePageName, Converter={StaticResource EqualValueToBrushConverter}, ConverterParameter=Devices}"
                                 Command="{Binding NavigateCommand}" CommandParameter="Devices"/>
-                        <Button Content="🎙️  输入法集成" HorizontalContentAlignment="Left" Margin="0,2" Padding="14,9"
+                        <Button Content="🎙️  输入法集成" HorizontalContentAlignment="Left" Margin="0,2" Padding="14,9" BorderThickness="0"
                                 Background="{Binding ActivePageName, Converter={StaticResource EqualValueToBrushConverter}, ConverterParameter=Integrations}"
                                 Command="{Binding NavigateCommand}" CommandParameter="Integrations"/>
 
                         <!-- Divider 1 -->
-                        <Border Height="1" Background="{StaticResource BorderColorBrush}" Margin="4,8"/>
+                        <Border Height="1" Background="{DynamicResource BorderColorBrush}" Margin="4,8"/>
 
                         <!-- Group 2: Key Mappings, App Integration -->
-                        <Button Content="⌨️  按键映射" HorizontalContentAlignment="Left" Margin="0,2" Padding="14,9"
+                        <Button Content="⌨️  按键映射" HorizontalContentAlignment="Left" Margin="0,2" Padding="14,9" BorderThickness="0"
                                 Background="{Binding ActivePageName, Converter={StaticResource EqualValueToBrushConverter}, ConverterParameter=Mapping}"
                                 Command="{Binding NavigateCommand}" CommandParameter="Mapping"/>
-                        <Button Content="🎯  应用集成" HorizontalContentAlignment="Left" Margin="0,2" Padding="14,9"
+                        <Button Content="🎯  应用集成" HorizontalContentAlignment="Left" Margin="0,2" Padding="14,9" BorderThickness="0"
                                 Background="{Binding ActivePageName, Converter={StaticResource EqualValueToBrushConverter}, ConverterParameter=AppIntegration}"
                                 Command="{Binding NavigateCommand}" CommandParameter="AppIntegration"/>
 
                         <!-- Divider 2 -->
-                        <Border Height="1" Background="{StaticResource BorderColorBrush}" Margin="4,8"/>
+                        <Border Height="1" Background="{DynamicResource BorderColorBrush}" Margin="4,8"/>
 
                         <!-- Group 3: About -->
-                        <Button HorizontalContentAlignment="Left" Margin="0,2" Padding="14,9"
+                        <Button HorizontalContentAlignment="Left" Margin="0,2" Padding="14,9" BorderThickness="0"
                                 AutomationProperties.Name="关于" AutomationProperties.HelpText="{Binding AboutVm.UpdateBadgeDescription}"
                                 Background="{Binding ActivePageName, Converter={StaticResource EqualValueToBrushConverter}, ConverterParameter=About}"
                                 Command="{Binding NavigateCommand}" CommandParameter="About">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="ℹ️  关于" VerticalAlignment="Center"/>
-                                <Ellipse Width="8" Height="8" Fill="{StaticResource C_FFD480}" Margin="8,0,0,0" VerticalAlignment="Center"
+                                <Ellipse Width="8" Height="8" Fill="{DynamicResource C_FFD480}" Margin="8,0,0,0" VerticalAlignment="Center"
                                          Visibility="{Binding AboutVm.HasUpdateBadge, Converter={StaticResource BoolToVisibilityConverter}}"/>
                             </StackPanel>
                         </Button>
@@ -92,7 +92,7 @@
 
         <!-- Main Content Area -->
         <DockPanel Grid.Column="1" Margin="26">
-            <Border DockPanel.Dock="Top" Background="{StaticResource C_3D2E18}" BorderBrush="{StaticResource C_8A5A1A}" BorderThickness="1" CornerRadius="8" Padding="14,10" Margin="0,0,0,16"
+            <Border DockPanel.Dock="Top" Background="{DynamicResource C_3D2E18}" BorderBrush="{DynamicResource C_8A5A1A}" BorderThickness="1" CornerRadius="8" Padding="14,10" Margin="0,0,0,16"
                     Visibility="{Binding HasWarningBanner, Converter={StaticResource BoolToVisibilityConverter}}">
                 <Grid>
                     <Grid.ColumnDefinitions>
@@ -100,12 +100,12 @@
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
-                    <TextBlock Grid.Column="0" Text="{Binding WarningBannerMessage}" Foreground="{StaticResource C_FFD480}" FontSize="13" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0"/>
+                    <TextBlock Grid.Column="0" Text="{Binding WarningBannerMessage}" Foreground="{DynamicResource C_FFD480}" FontSize="13" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0"/>
                     <Button Grid.Column="1" Content="{Binding WarningBannerActionText}" Padding="10,4" Margin="0,0,8,0"
-                            Background="{StaticResource WarningButtonBrush}" BorderBrush="{StaticResource C_B87A28}" Foreground="{StaticResource C_FFFFFF}" VerticalAlignment="Center"
+                            Background="{DynamicResource WarningButtonBrush}" BorderBrush="{DynamicResource C_B87A28}" Foreground="{DynamicResource C_FFFFFF}" VerticalAlignment="Center"
                             Command="{Binding ExecuteWarningBannerActionCommand}"
                             Visibility="{Binding WarningBannerActionText, Converter={StaticResource StringToVisibilityConverter}}"/>
-                    <Button Grid.Column="2" Content="✕" Padding="8,4" Background="Transparent" BorderBrush="{StaticResource C_8A5A1A}" Foreground="{StaticResource C_FFD480}" VerticalAlignment="Center"
+                    <Button Grid.Column="2" Content="✕" Padding="8,4" Background="Transparent" BorderBrush="{DynamicResource C_8A5A1A}" Foreground="{DynamicResource C_FFD480}" VerticalAlignment="Center"
                             Command="{Binding DismissWarningBannerCommand}"/>
                 </Grid>
             </Border>

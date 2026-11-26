@@ -135,8 +135,9 @@ public sealed class EqualValueToVisibilityConverter : IValueConverter
 }
 public sealed class EqualValueToBrushConverter : IValueConverter
 {
-    public Brush ActiveBrush { get; set; } = ThemeBrush.Pick("C_007ACC");
-    public Brush InactiveBrush { get; set; } = ThemeBrush.Pick("C_3E3E42");
+    // 侧边栏导航项：选中才着色，未选中保持透明，避免一排灰块
+    public Brush ActiveBrush { get; set; } = ThemeBrush.Pick("C_1D4E7C");
+    public Brush InactiveBrush { get; set; } = Brushes.Transparent;
 
     public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
     {

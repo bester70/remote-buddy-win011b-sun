@@ -5,12 +5,12 @@
         <StackPanel Margin="0,0,0,24">
             <!-- Header -->
             <StackPanel Margin="0,0,0,20">
-                <TextBlock Text="通用" FontSize="22" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}"/>
-                <TextBlock Text="系统概览、状态检查与常规偏好设置" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,4,0,0"/>
+                <TextBlock Text="通用" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                <TextBlock Text="系统概览、状态检查与常规偏好设置" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,4,0,0"/>
             </StackPanel>
 
             <!-- Card 1: Overview Status Cards -->
-            <TextBlock Text="当前状态检查" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}" Margin="0,0,0,10"/>
+            <TextBlock Text="当前状态检查" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,10"/>
             <Grid Margin="0,0,0,18">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
@@ -21,7 +21,7 @@
                 </Grid.ColumnDefinitions>
 
                 <!-- Status Card 1: Permissions & Driver -->
-                <Border Grid.Column="0" Background="{StaticResource CardBackgroundBrush}" BorderBrush="{Binding PermissionsBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="16">
+                <Border Grid.Column="0" Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{Binding PermissionsBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="16">
                     <DockPanel LastChildFill="True">
                         <StackPanel DockPanel.Dock="Top">
                             <DockPanel LastChildFill="False" Margin="0,0,0,10">
@@ -29,7 +29,7 @@
                                     <Border Background="{Binding PermissionsBadgeBackground}" CornerRadius="4" Padding="6,2" Margin="0,0,8,0">
                                         <TextBlock Text="1" FontSize="11" FontWeight="Bold" Foreground="{Binding PermissionsStatusBrush}"/>
                                     </Border>
-                                    <TextBlock Text="权限与驱动" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}" VerticalAlignment="Center"/>
+                                    <TextBlock Text="权限与驱动" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" VerticalAlignment="Center"/>
                                 </StackPanel>
                                 <Border DockPanel.Dock="Right" Background="{Binding PermissionsBadgeBackground}" BorderBrush="{Binding PermissionsBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="8,2" VerticalAlignment="Center">
                                     <StackPanel Orientation="Horizontal">
@@ -38,7 +38,7 @@
                                     </StackPanel>
                                 </Border>
                             </DockPanel>
-                            <TextBlock Text="{Binding PermissionsSummary}" FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,0,0,14" MinHeight="36"/>
+                            <TextBlock Text="{Binding PermissionsSummary}" FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,0,0,14" MinHeight="36"/>
                         </StackPanel>
                         <Button DockPanel.Dock="Bottom" Content="进入检查 →" HorizontalAlignment="Left" Padding="12,5" FontSize="12"
                                 Command="{Binding GoToPermissionsCommand}"/>
@@ -46,7 +46,7 @@
                 </Border>
 
                 <!-- Status Card 2: Remote Connection -->
-                <Border Grid.Column="2" Background="{StaticResource CardBackgroundBrush}" BorderBrush="{Binding RemoteBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="16">
+                <Border Grid.Column="2" Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{Binding RemoteBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="16">
                     <DockPanel LastChildFill="True">
                         <StackPanel DockPanel.Dock="Top">
                             <DockPanel LastChildFill="False" Margin="0,0,0,10">
@@ -54,7 +54,7 @@
                                     <Border Background="{Binding RemoteBadgeBackground}" CornerRadius="4" Padding="6,2" Margin="0,0,8,0">
                                         <TextBlock Text="2" FontSize="11" FontWeight="Bold" Foreground="{Binding RemoteStatusBrush}"/>
                                     </Border>
-                                    <TextBlock Text="遥控器连接" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}" VerticalAlignment="Center"/>
+                                    <TextBlock Text="遥控器连接" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" VerticalAlignment="Center"/>
                                 </StackPanel>
                                 <Border DockPanel.Dock="Right" Background="{Binding RemoteBadgeBackground}" BorderBrush="{Binding RemoteBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="8,2" VerticalAlignment="Center">
                                     <StackPanel Orientation="Horizontal">
@@ -63,7 +63,7 @@
                                     </StackPanel>
                                 </Border>
                             </DockPanel>
-                            <TextBlock Text="{Binding RemoteSummary}" FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,0,0,14" MinHeight="36"/>
+                            <TextBlock Text="{Binding RemoteSummary}" FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,0,0,14" MinHeight="36"/>
                         </StackPanel>
                         <Button DockPanel.Dock="Bottom" Content="管理遥控器 →" HorizontalAlignment="Left" Padding="12,5" FontSize="12"
                                 Command="{Binding GoToDevicesCommand}"/>
@@ -71,7 +71,7 @@
                 </Border>
 
                 <!-- Status Card 3: Input Tool Integration -->
-                <Border Grid.Column="4" Background="{StaticResource CardBackgroundBrush}" BorderBrush="{Binding IntegrationBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="16">
+                <Border Grid.Column="4" Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{Binding IntegrationBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="16">
                     <DockPanel LastChildFill="True">
                         <StackPanel DockPanel.Dock="Top">
                             <DockPanel LastChildFill="False" Margin="0,0,0,10">
@@ -79,7 +79,7 @@
                                     <Border Background="{Binding IntegrationBadgeBackground}" CornerRadius="4" Padding="6,2" Margin="0,0,8,0">
                                         <TextBlock Text="3" FontSize="11" FontWeight="Bold" Foreground="{Binding IntegrationStatusBrush}"/>
                                     </Border>
-                                    <TextBlock Text="输入法集成" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}" VerticalAlignment="Center"/>
+                                    <TextBlock Text="输入法集成" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" VerticalAlignment="Center"/>
                                 </StackPanel>
                                 <Border DockPanel.Dock="Right" Background="{Binding IntegrationBadgeBackground}" BorderBrush="{Binding IntegrationBorderBrush}" BorderThickness="1" CornerRadius="10" Padding="8,2" VerticalAlignment="Center">
                                     <StackPanel Orientation="Horizontal">
@@ -88,7 +88,7 @@
                                     </StackPanel>
                                 </Border>
                             </DockPanel>
-                            <TextBlock Text="{Binding IntegrationSummary}" FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,0,0,14" MinHeight="36"/>
+                            <TextBlock Text="{Binding IntegrationSummary}" FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,0,0,14" MinHeight="36"/>
                         </StackPanel>
                         <Button DockPanel.Dock="Bottom" Content="配置输入法 →" HorizontalAlignment="Left" Padding="12,5" FontSize="12"
                                 Command="{Binding GoToIntegrationsCommand}"/>
@@ -97,37 +97,59 @@
             </Grid>
 
             <!-- Card 2: Setup Wizard Banner -->
-            <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource BorderColorBrush}" BorderThickness="1" CornerRadius="8" Padding="20" Margin="0,0,0,18">
+            <Border Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource BorderColorBrush}" BorderThickness="1" CornerRadius="8" Padding="20" Margin="0,0,0,18">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <StackPanel Grid.Column="0" Margin="0,0,20,0" VerticalAlignment="Center">
-                        <TextBlock Text="设置向导" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}"/>
+                        <TextBlock Text="设置向导" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}"/>
                         <TextBlock Text="重新运行首次配置向导，从头逐步完成麦克风驱动检查、蓝牙遥控器连接测试与目标输入法快捷键验证。"
-                                   FontSize="13" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                                   FontSize="13" Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,6,0,0"/>
                     </StackPanel>
-                    <Button Grid.Column="1" Content="🚀 重新运行向导" VerticalAlignment="Center" Padding="16,9" Background="{StaticResource AccentButtonBrush}"
+                    <Button Grid.Column="1" Content="🚀 重新运行向导" VerticalAlignment="Center" Padding="16,9" Background="{DynamicResource AccentButtonBrush}"
                             Command="{Binding RerunWizardCommand}"/>
                 </Grid>
             </Border>
 
             <!-- Card 3: Preferences -->
-            <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource BorderColorBrush}" BorderThickness="1" CornerRadius="8" Padding="20">
+            <Border Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource BorderColorBrush}" BorderThickness="1" CornerRadius="8" Padding="20">
                 <StackPanel>
-                    <TextBlock Text="常规偏好" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}" Margin="0,0,0,14"/>
-                    <CheckBox Content="开机时自动在后台启动 Remote Buddy" IsChecked="{Binding LaunchAtStartup}" Foreground="{StaticResource C_FFFFFF}" Margin="0,0,0,14"/>
-                    <CheckBox Content="关闭主窗口时最小化至系统通知区域 (托盘)" IsChecked="{Binding MinimizeToTrayOnClose, Mode=TwoWay}" Foreground="{StaticResource C_FFFFFF}"/>
+                    <TextBlock Text="常规偏好" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,14"/>
+                    <CheckBox Content="开机时自动在后台启动 Remote Buddy" IsChecked="{Binding LaunchAtStartup}" Foreground="{DynamicResource C_FFFFFF}" Margin="0,0,0,14"/>
+                    <CheckBox Content="关闭主窗口时最小化至系统通知区域 (托盘)" IsChecked="{Binding MinimizeToTrayOnClose, Mode=TwoWay}" Foreground="{DynamicResource C_FFFFFF}"/>
 
-                    <TextBlock Text="外观配色" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}" Margin="0,22,0,10"/>
+                    <TextBlock Text="外观配色" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,22,0,10"/>
                     <StackPanel Orientation="Horizontal">
                         <Button Content="🌙 夜间" Padding="18,9" Margin="0,0,8,0"
-                                Command="{Binding SetThemeCommand}" CommandParameter="Dark"/>
+                                Command="{Binding SetThemeCommand}" CommandParameter="Dark">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Theme}" Value="Dark">
+                                            <Setter Property="Background" Value="{DynamicResource C_1D4E7C}"/>
+                                            <Setter Property="BorderBrush" Value="{DynamicResource C_466A8D}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
                         <Button Content="☀️ 日间" Padding="18,9"
-                                Command="{Binding SetThemeCommand}" CommandParameter="Light"/>
+                                Command="{Binding SetThemeCommand}" CommandParameter="Light">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Theme}" Value="Light">
+                                            <Setter Property="Background" Value="{DynamicResource C_1D4E7C}"/>
+                                            <Setter Property="BorderBrush" Value="{DynamicResource C_466A8D}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
                         <TextBlock Text="{Binding ThemeDisplay, StringFormat='当前：{0}'}" VerticalAlignment="Center"
-                                   Margin="14,0,0,0" FontSize="12" Foreground="{StaticResource SecondaryTextBrush}"/>
+                                   Margin="14,0,0,0" FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}"/>
                     </StackPanel>
                 </StackPanel>
             </Border>

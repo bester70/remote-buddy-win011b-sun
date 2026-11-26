@@ -5,25 +5,25 @@
         <StackPanel Margin="0,0,0,24">
             <!-- Header -->
             <StackPanel Margin="0,0,0,20">
-                <TextBlock Text="关于" FontSize="22" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}"/>
-                <TextBlock Text="关于 Remote Buddy、版本信息与本地诊断" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,4,0,0"/>
+                <TextBlock Text="关于" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}"/>
+                <TextBlock Text="关于 Remote Buddy、版本信息与本地诊断" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,4,0,0"/>
             </StackPanel>
 
             <!-- Hero Card -->
-            <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource BorderColorBrush}" BorderThickness="1" CornerRadius="8" Padding="20" Margin="0,0,0,18">
+            <Border Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource BorderColorBrush}" BorderThickness="1" CornerRadius="8" Padding="20" Margin="0,0,0,18">
                 <DockPanel LastChildFill="True">
                     <Image Source="/Resources/app.png" Width="52" Height="52" Margin="0,0,18,0" DockPanel.Dock="Left" VerticalAlignment="Center"/>
                     <StackPanel VerticalAlignment="Center">
-                        <TextBlock Text="Remote Buddy (Windows)" FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}" Margin="0,0,0,4"/>
-                        <TextBlock Text="遥控搭子 · 让闲置的蓝牙电视遥控器化身桌面语音输入神器" FontSize="13" Foreground="{StaticResource SecondaryTextBrush}"/>
+                        <TextBlock Text="Remote Buddy (Windows)" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,4"/>
+                        <TextBlock Text="遥控搭子 · 让闲置的蓝牙电视遥控器化身桌面语音输入神器" FontSize="13" Foreground="{DynamicResource SecondaryTextBrush}"/>
                     </StackPanel>
                 </DockPanel>
             </Border>
 
             <!-- Card 1: Version and Platform Info -->
-            <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource BorderColorBrush}" BorderThickness="1" CornerRadius="8" Padding="20" Margin="0,0,0,18">
+            <Border Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource BorderColorBrush}" BorderThickness="1" CornerRadius="8" Padding="20" Margin="0,0,0,18">
                 <StackPanel>
-                    <TextBlock Text="版本信息" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}" Margin="0,0,0,14"/>
+                    <TextBlock Text="版本信息" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,14"/>
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="140"/>
@@ -34,35 +34,35 @@
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
 
-                        <TextBlock Grid.Row="0" Grid.Column="0" Text="客户端版本" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,3"/>
-                        <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding AppVersion}" Foreground="{StaticResource PrimaryTextBrush}" Margin="0,3"/>
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="客户端版本" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,3"/>
+                        <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding AppVersion}" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,3"/>
 
-                        <TextBlock Grid.Row="1" Grid.Column="0" Text="平台架构" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,3"/>
-                        <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Architecture}" Foreground="{StaticResource PrimaryTextBrush}" Margin="0,3"/>
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="平台架构" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,3"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Architecture}" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,3"/>
                     </Grid>
 
                     <DockPanel Margin="0,14,0,0">
                         <Button DockPanel.Dock="Right" Content="立即检查更新" Command="{Binding CheckForUpdatesCommand}"
                                 Margin="12,0,0,0" Padding="12,6"/>
                         <CheckBox Content="接收更新提醒" IsChecked="{Binding ReceiveUpdateNotifications, Mode=TwoWay}"
-                                  VerticalAlignment="Center" Foreground="{StaticResource PrimaryTextBrush}"/>
+                                  VerticalAlignment="Center" Foreground="{DynamicResource PrimaryTextBrush}"/>
                     </DockPanel>
 
-                    <TextBlock Text="{Binding UpdateStatus}" Foreground="{StaticResource SecondaryTextBrush}"
+                    <TextBlock Text="{Binding UpdateStatus}" Foreground="{DynamicResource SecondaryTextBrush}"
                                TextWrapping="Wrap" Margin="0,10,0,0"
                                Visibility="{Binding UpdateStatus, Converter={StaticResource StringToVisibilityConverter}}"/>
 
                     <Border Margin="0,12,0,0" Padding="12" CornerRadius="6" BorderThickness="1"
-                            BorderBrush="{StaticResource BorderColorBrush}"
+                            BorderBrush="{DynamicResource BorderColorBrush}"
                             Visibility="{Binding HasAvailableRelease, Converter={StaticResource BoolToVisibilityConverter}}">
                         <DockPanel>
                             <Button DockPanel.Dock="Right" Content="前往下载" Command="{Binding OpenUpdateDownloadCommand}"
                                     Margin="12,0,0,0" Padding="12,6" VerticalAlignment="Center"/>
                             <StackPanel>
                                 <TextBlock Text="{Binding AvailableVersionText}"
-                                           Foreground="{StaticResource PrimaryTextBrush}" FontWeight="SemiBold"/>
+                                           Foreground="{DynamicResource PrimaryTextBrush}" FontWeight="SemiBold"/>
                                 <TextBlock Text="{Binding AvailablePackageText}"
-                                           Foreground="{StaticResource SecondaryTextBrush}" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                                           Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,4,0,0" TextWrapping="Wrap"/>
                             </StackPanel>
                         </DockPanel>
                     </Border>
@@ -70,7 +70,7 @@
             </Border>
 
             <!-- Card 2: Diagnostic Logs -->
-            <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource BorderColorBrush}" BorderThickness="1" CornerRadius="8" Padding="20" Margin="0,0,0,18">
+            <Border Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource BorderColorBrush}" BorderThickness="1" CornerRadius="8" Padding="20" Margin="0,0,0,18">
                 <StackPanel>
                     <Grid>
                         <Grid.ColumnDefinitions>
@@ -78,16 +78,16 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel Grid.Column="0">
-                            <TextBlock Text="诊断日志与故障排查" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}"/>
+                            <TextBlock Text="诊断日志与故障排查" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}"/>
                             <TextBlock Text="仅在需要排查问题时开启；关闭后将不再生成或写入本地日志文件。可一键复制诊断信息（最多附带最近 300 行日志）用于反馈，严禁且不记录任何语音音频或转写文本。"
-                                       FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,4,0,10"/>
-                            <CheckBox Content="启用排错日志" IsChecked="{Binding DiagnosticLoggingEnabled, Mode=TwoWay}" Foreground="{StaticResource C_FFFFFF}" Margin="0,0,0,8"/>
-                            <TextBlock Text="{Binding LogDirectoryPath, StringFormat='存储路径: {0}'}" FontSize="11" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="Wrap"/>
+                                       FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,4,0,10"/>
+                            <CheckBox Content="启用排错日志" IsChecked="{Binding DiagnosticLoggingEnabled, Mode=TwoWay}" Foreground="{DynamicResource C_FFFFFF}" Margin="0,0,0,8"/>
+                            <TextBlock Text="{Binding LogDirectoryPath, StringFormat='存储路径: {0}'}" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap"/>
                         </StackPanel>
                         <StackPanel Grid.Column="1" VerticalAlignment="Center" MinWidth="168" Margin="16,0,0,0">
                             <Button x:Name="OpenLogFolderButton" Content="📁 打开日志文件夹" Padding="14,8" Margin="0,0,0,8"
                                     Command="{Binding OpenLogFolderCommand}"/>
-                            <Button x:Name="CopyDiagnosticSummaryButton" Content="📋 复制诊断信息" Padding="14,8" Background="{StaticResource AccentButtonBrush}"
+                            <Button x:Name="CopyDiagnosticSummaryButton" Content="📋 复制诊断信息" Padding="14,8" Background="{DynamicResource AccentButtonBrush}"
                                     Command="{Binding CopyDiagnosticSummaryCommand}"/>
                         </StackPanel>
                     </Grid>
@@ -98,15 +98,15 @@
             </Border>
 
             <!-- Card 3: Open Source & Links -->
-            <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource BorderColorBrush}" BorderThickness="1" CornerRadius="8" Padding="20" Margin="0,0,0,18">
+            <Border Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource BorderColorBrush}" BorderThickness="1" CornerRadius="8" Padding="20" Margin="0,0,0,18">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <StackPanel Grid.Column="0" VerticalAlignment="Center">
-                        <TextBlock Text="开源许可与项目链接" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}" Margin="0,0,0,6"/>
-                        <TextBlock Text="本项目遵循 GPL-3.0-only 开源协议发布。" FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="Wrap"/>
+                        <TextBlock Text="开源许可与项目链接" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,6"/>
+                        <TextBlock Text="本项目遵循 GPL-3.0-only 开源协议发布。" FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap"/>
                     </StackPanel>
                     <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
                         <Button Content="🌐 访问产品官网" Margin="0,0,10,0" Padding="12,7"

@@ -10,9 +10,9 @@
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <StackPanel Grid.Column="0" Margin="0,0,16,0">
-                <TextBlock Text="设备连接" FontSize="22" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}"/>
+                <TextBlock Text="设备连接" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}"/>
                 <TextBlock Text="管理已添加的蓝牙遥控器"
-                           Foreground="{StaticResource SecondaryTextBrush}" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                           Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,4,0,0" TextWrapping="Wrap"/>
             </StackPanel>
             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                 <Button x:Name="HeaderDeviceGuideLinkButton"
@@ -23,21 +23,21 @@
                         Command="{Binding OpenDeviceGuideCommand}"
                         ToolTip="https://remote.zfdang.com/faq.html#hardware"
                         AutomationProperties.Name="硬件支持与选购推荐 (FAQ)"/>
-                <Button Content="➕ 添加新设备" Padding="14,8" Background="{StaticResource AccentButtonBrush}" VerticalAlignment="Center"
+                <Button Content="➕ 添加新设备" Padding="14,8" Background="{DynamicResource AccentButtonBrush}" VerticalAlignment="Center"
                         Command="{Binding AddDeviceCommand}"/>
             </StackPanel>
         </Grid>
 
         <!-- Connection Failure Banner -->
-        <Border DockPanel.Dock="Top" Background="{StaticResource C_3D2E18}" BorderBrush="{StaticResource C_8A5A1A}" BorderThickness="1" CornerRadius="8" Padding="14,10" Margin="0,0,0,14"
+        <Border DockPanel.Dock="Top" Background="{DynamicResource C_3D2E18}" BorderBrush="{DynamicResource C_8A5A1A}" BorderThickness="1" CornerRadius="8" Padding="14,10" Margin="0,0,0,14"
                 Visibility="{Binding HasConnectionFeedback, Converter={StaticResource BoolToVisibilityConverter}}">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-                <TextBlock Grid.Column="0" Text="{Binding ConnectionFeedbackMessage}" Foreground="{StaticResource C_FFD480}" FontSize="13" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0"/>
-                <Button Grid.Column="1" Content="✕" Padding="8,4" Background="Transparent" BorderBrush="{StaticResource C_8A5A1A}" Foreground="{StaticResource C_FFD480}" VerticalAlignment="Center"
+                <TextBlock Grid.Column="0" Text="{Binding ConnectionFeedbackMessage}" Foreground="{DynamicResource C_FFD480}" FontSize="13" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0"/>
+                <Button Grid.Column="1" Content="✕" Padding="8,4" Background="Transparent" BorderBrush="{DynamicResource C_8A5A1A}" Foreground="{DynamicResource C_FFD480}" VerticalAlignment="Center"
                         Command="{Binding DismissConnectionFeedbackCommand}"/>
             </Grid>
         </Border>
@@ -46,13 +46,13 @@
         <ScrollViewer VerticalScrollBarVisibility="Auto">
             <StackPanel>
                 <!-- Empty State Card -->
-                <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource BorderColorBrush}" BorderThickness="1" Margin="0,0,0,16" Padding="32" CornerRadius="8"
+                <Border Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource BorderColorBrush}" BorderThickness="1" Margin="0,0,0,16" Padding="32" CornerRadius="8"
                         Visibility="{Binding HasDevices, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=Inverse}">
                     <StackPanel HorizontalAlignment="Center">
                         <TextBlock Text="🎮" FontSize="36" HorizontalAlignment="Center" Margin="0,0,0,12"/>
-                        <TextBlock Text="暂未配置遥控器" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}" HorizontalAlignment="Center" Margin="0,0,0,6"/>
-                        <TextBlock Text="请点击上方「➕ 添加新设备」运行向导，配对遥控器并完成按键和语音测试。" FontSize="13" Foreground="{StaticResource SecondaryTextBrush}" HorizontalAlignment="Center" Margin="0,0,0,18" TextAlignment="Center"/>
-                        <Button Content="➕ 运行添加设备向导" Padding="16,8" Background="{StaticResource AccentButtonBrush}" HorizontalAlignment="Center"
+                        <TextBlock Text="暂未配置遥控器" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" HorizontalAlignment="Center" Margin="0,0,0,6"/>
+                        <TextBlock Text="请点击上方「➕ 添加新设备」运行向导，配对遥控器并完成按键和语音测试。" FontSize="13" Foreground="{DynamicResource SecondaryTextBrush}" HorizontalAlignment="Center" Margin="0,0,0,18" TextAlignment="Center"/>
+                        <Button Content="➕ 运行添加设备向导" Padding="16,8" Background="{DynamicResource AccentButtonBrush}" HorizontalAlignment="Center"
                                 Command="{Binding AddDeviceCommand}"/>
                     </StackPanel>
                 </Border>
@@ -61,7 +61,7 @@
                               Visibility="{Binding HasDevices, Converter={StaticResource BoolToVisibilityConverter}}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Border Background="{StaticResource CardBackgroundBrush}" BorderBrush="{StaticResource BorderColorBrush}" BorderThickness="1" Margin="0,0,0,16" Padding="20" CornerRadius="8">
+                        <Border Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource BorderColorBrush}" BorderThickness="1" Margin="0,0,0,16" Padding="20" CornerRadius="8">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="220"/>
@@ -72,12 +72,12 @@
                                 <!-- Left Column: Device Identity & Action Buttons -->
                                 <StackPanel Grid.Column="0" Margin="0,0,20,0">
                                     <!-- Device Header Box -->
-                                    <Border Background="{StaticResource C_252A30}" BorderBrush="{StaticResource BorderColorBrush}" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,12">
+                                    <Border Background="{DynamicResource C_252A30}" BorderBrush="{DynamicResource BorderColorBrush}" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,12">
                                         <DockPanel>
                                             <Ellipse DockPanel.Dock="Left" Width="8" Height="8" Margin="0,0,8,0" VerticalAlignment="Center"
                                                      Fill="{Binding IsConnected, Converter={StaticResource BoolToBrushConverter}}"/>
                                             <TextBlock Text="{Binding Name, FallbackValue='未知遥控器'}" FontWeight="SemiBold" FontSize="14"
-                                                       Foreground="{StaticResource PrimaryTextBrush}" TextTrimming="CharacterEllipsis">
+                                                       Foreground="{DynamicResource PrimaryTextBrush}" TextTrimming="CharacterEllipsis">
                                                 <TextBlock.ToolTip>
                                                     <StackPanel>
                                                         <TextBlock Text="{Binding Name}"/>
@@ -89,7 +89,7 @@
                                     </Border>
 
                                     <!-- Visual Remote Illustration -->
-                                    <Border Background="{StaticResource C_1A1D20}" CornerRadius="10" BorderBrush="{StaticResource C_333740}" BorderThickness="1" Height="160" Margin="0,0,0,14" Padding="6">
+                                    <Border Background="{DynamicResource C_1A1D20}" CornerRadius="10" BorderBrush="{DynamicResource C_333740}" BorderThickness="1" Height="160" Margin="0,0,0,14" Padding="6">
                                         <Image Source="{Binding IllustrationSource}" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                     </Border>
 
@@ -102,38 +102,38 @@
                                                 <ColumnDefinition Width="8"/>
                                                 <ColumnDefinition Width="*"/>
                                             </Grid.ColumnDefinitions>
-                                            <Button Grid.Column="0" Content="🔌 断开" Padding="6,6" Background="{StaticResource C_333842}" BorderBrush="{StaticResource C_4A5260}"
+                                            <Button Grid.Column="0" Content="🔌 断开" Padding="6,6" Background="{DynamicResource C_333842}" BorderBrush="{DynamicResource C_4A5260}"
                                                     ToolTip="断开当前蓝牙语音服务"
                                                     Command="{Binding DataContext.DisconnectDeviceCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                                     CommandParameter="{Binding}"/>
-                                            <Button Grid.Column="2" Content="🔄 重连" Padding="6,6" Background="{StaticResource AccentButtonBrush}"
+                                            <Button Grid.Column="2" Content="🔄 重连" Padding="6,6" Background="{DynamicResource AccentButtonBrush}"
                                                     ToolTip="重新建立蓝牙语音连接"
                                                     Command="{Binding DataContext.ReconnectDeviceCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                                     CommandParameter="{Binding}"/>
                                         </Grid>
-                                        <Button Content="🗑️ 删除设备" Padding="12,6" Background="Transparent" BorderBrush="{StaticResource C_663333}" Foreground="{StaticResource C_FF6666}"
+                                        <Button Content="🗑️ 删除设备" Padding="12,6" Background="Transparent" BorderBrush="{DynamicResource C_663333}" Foreground="{DynamicResource C_FF6666}"
                                                 Command="{Binding DataContext.RemoveDeviceCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                                 CommandParameter="{Binding}"/>
                                     </StackPanel>
 
                                     <!-- If Disconnected: Connect, then Delete -->
                                     <StackPanel Visibility="{Binding IsConnected, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=Inverse}">
-                                        <Button Content="⚡ 连接设备" Margin="0,0,0,8" Padding="12,7" Background="{StaticResource AccentButtonBrush}"
+                                        <Button Content="⚡ 连接设备" Margin="0,0,0,8" Padding="12,7" Background="{DynamicResource AccentButtonBrush}"
                                                 Command="{Binding DataContext.ConnectDeviceCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                                 CommandParameter="{Binding}"/>
-                                        <Button Content="🗑️ 删除设备" Padding="12,6" Background="Transparent" BorderBrush="{StaticResource C_663333}" Foreground="{StaticResource C_FF6666}"
+                                        <Button Content="🗑️ 删除设备" Padding="12,6" Background="Transparent" BorderBrush="{DynamicResource C_663333}" Foreground="{DynamicResource C_FF6666}"
                                                 Command="{Binding DataContext.RemoveDeviceCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                                 CommandParameter="{Binding}"/>
                                     </StackPanel>
                                 </StackPanel>
 
                                 <!-- Divider -->
-                                <Border Grid.Column="1" Background="{StaticResource BorderColorBrush}"/>
+                                <Border Grid.Column="1" Background="{DynamicResource BorderColorBrush}"/>
 
                                 <!-- Right Column: Audio Gain & Device Details -->
                                 <StackPanel Grid.Column="2" Margin="22,0,0,0">
                                     <!-- Microphone Gain -->
-                                    <TextBlock Text="麦克风输入增益 (Gain)" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}" Margin="0,0,0,6"/>
+                                    <TextBlock Text="麦克风输入增益 (Gain)" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,6"/>
                                     <Grid Margin="0,0,0,8">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="*"/>
@@ -142,85 +142,85 @@
                                         <Slider Minimum="1.0" Maximum="15.8" Value="{Binding Gain, Mode=TwoWay}"
                                                 TickFrequency="1.0" IsSnapToTickEnabled="False" VerticalAlignment="Center"/>
                                         <TextBlock Grid.Column="1" Text="{Binding Gain, Converter={StaticResource GainToDbTextConverter}}"
-                                                   FontFamily="Consolas" FontSize="13" Foreground="{StaticResource C_00CC66}"
+                                                   FontFamily="Consolas" FontSize="13" Foreground="{DynamicResource C_00CC66}"
                                                    HorizontalAlignment="Right" VerticalAlignment="Center"/>
                                     </Grid>
-                                    <TextBlock Text="根据说话音量调节输入增益；默认推荐 0 dB ~ 12 dB。" FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,0,0,16"/>
+                                    <TextBlock Text="根据说话音量调节输入增益；默认推荐 0 dB ~ 12 dB。" FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,0,0,16"/>
 
-                                    <Border Height="1" Background="{StaticResource BorderColorBrush}" Margin="0,0,0,16"/>
+                                    <Border Height="1" Background="{DynamicResource BorderColorBrush}" Margin="0,0,0,16"/>
 
                                     <!-- G9N9N Voice Button Mode Section -->
-                                    <Border Background="{StaticResource C_22252A}" BorderBrush="{StaticResource BorderColorBrush}" BorderThickness="1" CornerRadius="6" Padding="14" Margin="0,0,0,16"
+                                    <Border Background="{DynamicResource C_22252A}" BorderBrush="{DynamicResource BorderColorBrush}" BorderThickness="1" CornerRadius="6" Padding="14" Margin="0,0,0,16"
                                             Visibility="{Binding IsG9N9N, Converter={StaticResource BoolToVisibilityConverter}}">
                                         <StackPanel>
-                                            <TextBlock Text="语音键触发方式 (Voice Button Mode)" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}" Margin="0,0,0,8"/>
+                                            <TextBlock Text="语音键触发方式 (Voice Button Mode)" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,8"/>
                                             <WrapPanel Margin="0,0,0,8">
                                                 <RadioButton Content="智能切换 (Smart Toggle)" IsChecked="{Binding IsSmartToggleMode}" GroupName="{Binding Id}"
-                                                             Foreground="{StaticResource PrimaryTextBrush}" VerticalAlignment="Center" Margin="0,0,16,0"/>
+                                                             Foreground="{DynamicResource PrimaryTextBrush}" VerticalAlignment="Center" Margin="0,0,16,0"/>
                                                 <RadioButton Content="按住说话 (Hold to Talk)" IsChecked="{Binding IsHoldToTalkMode}" GroupName="{Binding Id}"
-                                                             Foreground="{StaticResource PrimaryTextBrush}" VerticalAlignment="Center"/>
+                                                             Foreground="{DynamicResource PrimaryTextBrush}" VerticalAlignment="Center"/>
                                             </WrapPanel>
-                                            <TextBlock Text="{Binding VoiceModeHelp}" FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="Wrap"/>
+                                            <TextBlock Text="{Binding VoiceModeHelp}" FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap"/>
                                         </StackPanel>
                                     </Border>
 
                                     <!-- Hardware Usage Guide Section -->
                                     <!-- 1. G9N9N Guide -->
-                                    <Border Background="{StaticResource C_1F2328}" BorderBrush="{StaticResource C_333740}" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,16"
+                                    <Border Background="{DynamicResource C_1F2328}" BorderBrush="{DynamicResource C_333740}" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,16"
                                             Visibility="{Binding IsG9N9NLayout, Converter={StaticResource BoolToVisibilityConverter}}">
                                         <StackPanel>
-                                            <TextBlock Text="💡 硬件使用提示 (G9N9N)" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource C_88CCFF}" Margin="0,0,0,6"/>
-                                            <TextBlock Text="• 底部白色指示灯常亮表示正在传输语音，停止后自动熄灭。" FontSize="11" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,0,0,4"/>
-                                            <TextBlock Text="• 智能切换与按住说话均支持连续保活，最长 5 分钟安全停麦以防耗电。" FontSize="11" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,0,0,4"/>
-                                            <TextBlock Text="• 智能切换免提收音期间，若按其他实体键会结束收音。" FontSize="11" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="Wrap"/>
+                                            <TextBlock Text="💡 硬件使用提示 (G9N9N)" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource C_88CCFF}" Margin="0,0,0,6"/>
+                                            <TextBlock Text="• 底部白色指示灯常亮表示正在传输语音，停止后自动熄灭。" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                                            <TextBlock Text="• 智能切换与按住说话均支持连续保活，最长 5 分钟安全停麦以防耗电。" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                                            <TextBlock Text="• 智能切换免提收音期间，若按其他实体键会结束收音。" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap"/>
                                         </StackPanel>
                                     </Border>
 
                                     <!-- 1b. GY3LE Guide -->
-                                    <Border Background="{StaticResource C_1F2328}" BorderBrush="{StaticResource C_333740}" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,16"
+                                    <Border Background="{DynamicResource C_1F2328}" BorderBrush="{DynamicResource C_333740}" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,16"
                                             Visibility="{Binding IsGY3LELayout, Converter={StaticResource BoolToVisibilityConverter}}">
                                         <StackPanel>
-                                            <TextBlock Text="💡 硬件使用提示 (Google TV Streamer · GY3LE)" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource C_88CCFF}" Margin="0,0,0,6"/>
-                                            <TextBlock Text="• 配有独立的自定义星标键 (★)，可在【按键映射】中自由配置快捷操作。" FontSize="11" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,0,0,4"/>
-                                            <TextBlock Text="• 智能切换与按住说话均支持连续保活，最长 5 分钟安全停麦以防耗电。" FontSize="11" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,0,0,4"/>
-                                            <TextBlock Text="• 智能切换免提收音期间，若按其他实体键会结束收音。" FontSize="11" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="Wrap"/>
+                                            <TextBlock Text="💡 硬件使用提示 (Google TV Streamer · GY3LE)" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource C_88CCFF}" Margin="0,0,0,6"/>
+                                            <TextBlock Text="• 配有独立的自定义星标键 (★)，可在【按键映射】中自由配置快捷操作。" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                                            <TextBlock Text="• 智能切换与按住说话均支持连续保活，最长 5 分钟安全停麦以防耗电。" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                                            <TextBlock Text="• 智能切换免提收音期间，若按其他实体键会结束收音。" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap"/>
                                         </StackPanel>
                                     </Border>
 
                                     <!-- 2. T1 Guide -->
-                                    <Border Background="{StaticResource C_1F2328}" BorderBrush="{StaticResource C_333740}" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,16"
+                                    <Border Background="{DynamicResource C_1F2328}" BorderBrush="{DynamicResource C_333740}" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,16"
                                             Visibility="{Binding IsT1, Converter={StaticResource BoolToVisibilityConverter}}">
                                         <StackPanel>
-                                            <TextBlock Text="💡 硬件使用提示 (T1 Remote)" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource C_88CCFF}" Margin="0,0,0,6"/>
-                                            <TextBlock Text="• 点按免提收音：按一下语音键开始说话、再按一次停止（约 5 分钟安全上限）。" FontSize="11" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,0,0,4"/>
-                                            <TextBlock Text="• 自动兼容按住说话输入法：收音期间系统自动维持按住状态，无需持续按住遥控器。" FontSize="11" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,0,0,4"/>
-                                            <TextBlock Text="• 原生直通：确认、方向键、飞鼠与背面 QWERTY 全键盘无需映射即可直接输入打字。" FontSize="11" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="Wrap"/>
+                                            <TextBlock Text="💡 硬件使用提示 (T1 Remote)" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource C_88CCFF}" Margin="0,0,0,6"/>
+                                            <TextBlock Text="• 点按免提收音：按一下语音键开始说话、再按一次停止（约 5 分钟安全上限）。" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                                            <TextBlock Text="• 自动兼容按住说话输入法：收音期间系统自动维持按住状态，无需持续按住遥控器。" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                                            <TextBlock Text="• 原生直通：确认、方向键、飞鼠与背面 QWERTY 全键盘无需映射即可直接输入打字。" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap"/>
                                         </StackPanel>
                                     </Border>
 
                                     <!-- 3. Xiaomi Guide -->
-                                    <Border Background="{StaticResource C_1F2328}" BorderBrush="{StaticResource C_333740}" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,16"
+                                    <Border Background="{DynamicResource C_1F2328}" BorderBrush="{DynamicResource C_333740}" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,16"
                                             Visibility="{Binding IsXiaomi, Converter={StaticResource BoolToVisibilityConverter}}">
                                         <StackPanel>
-                                            <TextBlock Text="💡 硬件使用提示 (小米遥控器)" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource C_88CCFF}" Margin="0,0,0,6"/>
-                                            <TextBlock Text="• 仅支持按住说话：按住语音键说话、松开立即停麦（硬件固件松手即停止推送音频）。" FontSize="11" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="Wrap"/>
+                                            <TextBlock Text="💡 硬件使用提示 (小米遥控器)" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource C_88CCFF}" Margin="0,0,0,6"/>
+                                            <TextBlock Text="• 仅支持按住说话：按住语音键说话、松开立即停麦（硬件固件松手即停止推送音频）。" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" TextWrapping="Wrap"/>
                                         </StackPanel>
                                     </Border>
 
-                                    <Border Height="1" Background="{StaticResource BorderColorBrush}" Margin="0,0,0,16"/>
+                                    <Border Height="1" Background="{DynamicResource BorderColorBrush}" Margin="0,0,0,16"/>
 
-                                    <TextBlock Text="设备详情" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource PrimaryTextBrush}" Margin="0,0,0,12"/>
+                                    <TextBlock Text="设备详情" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12"/>
                                     <Grid>
                                         <Grid.Resources>
                                             <Style x:Key="DetailLabel" TargetType="TextBlock">
                                                 <Setter Property="FontSize" Value="12"/>
-                                                <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}"/>
+                                                <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}"/>
                                                 <Setter Property="Margin" Value="0,0,16,0"/>
                                             </Style>
                                             <Style x:Key="DetailValue" TargetType="TextBlock">
                                                 <Setter Property="FontSize" Value="12"/>
                                                 <Setter Property="FontWeight" Value="Medium"/>
-                                                <Setter Property="Foreground" Value="{StaticResource PrimaryTextBrush}"/>
+                                                <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
                                                 <Setter Property="TextWrapping" Value="Wrap"/>
                                             </Style>
                                         </Grid.Resources>
