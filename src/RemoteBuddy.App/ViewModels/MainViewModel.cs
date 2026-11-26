@@ -91,6 +91,9 @@ public partial class MainViewModel : ObservableObject, IDisposable
     private string _activePageName = "General";
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ConnectionBadgeBg))]
+    [NotifyPropertyChangedFor(nameof(ConnectionBadgeText))]
+    [NotifyPropertyChangedFor(nameof(ConnectionBadgeText2))]
     private bool _isConnected = false;
 
     /// <summary>侧边栏连接状态徽章：底色随连接状态取主题里的柔和绿/橙。</summary>

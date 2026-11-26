@@ -1119,6 +1119,7 @@ public partial class IntegrationsViewModel : ObservableObject
     {
         _config = config;
         _openWizard = openWizard;
+        ThemeService.Changed += _ => OnPropertyChanged(string.Empty);
         Reload();
     }
 
@@ -1298,6 +1299,8 @@ public partial class EnvironmentViewModel : ObservableObject
 
     public EnvironmentViewModel()
     {
+        // 主题切换时刷新所有随主题取色的状态徽章，避免残留旧主题的深底
+        ThemeService.Changed += _ => OnPropertyChanged(string.Empty);
         RefreshStatus();
     }
 
