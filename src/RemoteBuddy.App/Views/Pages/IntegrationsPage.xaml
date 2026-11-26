@@ -4,23 +4,10 @@
              xmlns:converters="clr-namespace:RemoteBuddy.App.Converters"
              xmlns:vm="clr-namespace:RemoteBuddy.App.ViewModels">
     <UserControl.Resources>
-        <converters:EqualValueToBrushConverter x:Key="ActiveToolBorderConverter">
-            <converters:EqualValueToBrushConverter.ActiveBrush>
-                <SolidColorBrush Color="{DynamicResource Col_00CC66}"/>
-            </converters:EqualValueToBrushConverter.ActiveBrush>
-            <converters:EqualValueToBrushConverter.InactiveBrush>
-                <SolidColorBrush Color="{DynamicResource Col_3E3E42}"/>
-            </converters:EqualValueToBrushConverter.InactiveBrush>
-        </converters:EqualValueToBrushConverter>
-
-        <converters:EqualValueToBrushConverter x:Key="ActiveToolBackgroundConverter">
-            <converters:EqualValueToBrushConverter.ActiveBrush>
-                <SolidColorBrush Color="{DynamicResource Col_15281C}"/>
-            </converters:EqualValueToBrushConverter.ActiveBrush>
-            <converters:EqualValueToBrushConverter.InactiveBrush>
-                <SolidColorBrush Color="{DynamicResource Col_2D2D30}"/>
-            </converters:EqualValueToBrushConverter.InactiveBrush>
-        </converters:EqualValueToBrushConverter>
+        <converters:EqualValueToBrushConverter x:Key="ActiveToolBorderConverter"
+                                               ActiveKey="C_00CC66" InactiveKey="C_3E3E42"/>
+        <converters:EqualValueToBrushConverter x:Key="ActiveToolBackgroundConverter"
+                                               ActiveKey="C_15281C" InactiveKey="C_2D2D30"/>
     </UserControl.Resources>
 
     <ScrollViewer VerticalScrollBarVisibility="Auto">

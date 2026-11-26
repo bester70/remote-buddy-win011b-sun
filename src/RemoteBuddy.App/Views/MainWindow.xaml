@@ -30,15 +30,17 @@
                 <Border DockPanel.Dock="Bottom" Margin="16,10,16,16" Padding="14,12" Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource BorderColorBrush}" BorderThickness="1" CornerRadius="8">
                     <StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,8" VerticalAlignment="Center">
-                            <Ellipse Width="8" Height="8" Margin="0,0,8,0"
-                                     Fill="{Binding IsConnected, Converter={StaticResource BoolToBrushConverter}}"/>
-                            <TextBlock Text="{Binding ConnectedDeviceName}" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource PrimaryTextBrush}" TextTrimming="CharacterEllipsis" MaxWidth="150"/>
+                            <Border Background="{Binding ConnectionBadgeBg}" BorderBrush="{DynamicResource BorderColorBrush}" BorderThickness="1" CornerRadius="10" Padding="10,3">
+                                <TextBlock Text="{Binding ConnectionBadgeText2}" Foreground="{Binding ConnectionBadgeText}" FontSize="12" FontWeight="Medium"/>
+                            </Border>
+                            <TextBlock Text="{Binding ConnectedDeviceName}" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource PrimaryTextBrush}" TextTrimming="CharacterEllipsis" MaxWidth="120" Margin="8,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
                         <TextBlock Text="麦克风收音电平" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,4"/>
                         <ProgressBar Value="{Binding CurrentAudioLevel, Mode=OneWay}" Minimum="0" Maximum="1" Height="6" Background="{DynamicResource C_222222}" Foreground="{DynamicResource C_00CC66}" BorderThickness="0"/>
                         <StackPanel Orientation="Horizontal" Margin="0,8,0,0" VerticalAlignment="Center">
-                            <Ellipse Width="7" Height="7" Margin="0,0,7,0" Fill="{Binding EtwIndicatorColor}"/>
-                            <TextBlock Text="{Binding EtwIndicatorText}" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" TextTrimming="CharacterEllipsis" MaxWidth="155"/>
+                            <Border Background="{Binding GeneralVm.EtwStatusBadgeBgColor}" BorderBrush="{DynamicResource BorderColorBrush}" BorderThickness="1" CornerRadius="10" Padding="10,3">
+                                <TextBlock Text="{Binding GeneralVm.EtwStatusBadgeText}" Foreground="{Binding GeneralVm.EtwStatusBadgeColor}" FontSize="12" FontWeight="Medium"/>
+                            </Border>
                         </StackPanel>
                     </StackPanel>
                 </Border>

@@ -77,8 +77,8 @@
     <SolidColorBrush x:Key="PrimaryTextBrush" Color="#17171C"/>
     <SolidColorBrush x:Key="SecondaryTextBrush" Color="#6E6E78"/>
     <SolidColorBrush x:Key="BorderColorBrush" Color="#E7E7EA"/>
-    <SolidColorBrush x:Key="AccentButtonBrush" Color="#17171C"/>
+    <SolidColorBrush x:Key="AccentButtonBrush" Color="#00FFFFFF"/>
     <SolidColorBrush x:Key="AccentHoverBrush" Color="#F0F0F3"/>
-    <SolidColorBrush x:Key="WarningButtonBrush" Color="#955C10"/>
-    <SolidColorBrush x:Key="AccentButtonTextBrush" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="WarningButtonBrush" Color="#00FFFFFF"/>
+    <SolidColorBrush x:Key="AccentButtonTextBrush" Color="#17171C"/>
 </ResourceDictionary>

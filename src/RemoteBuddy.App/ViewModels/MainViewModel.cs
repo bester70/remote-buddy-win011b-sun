@@ -93,6 +93,23 @@ public partial class MainViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     private bool _isConnected = false;
 
+    /// <summary>侧边栏连接状态徽章：底色随连接状态取主题里的柔和绿/橙。</summary>
+    public Brush ConnectionBadgeBg => IsConnected ? ThemeBrush.Pick("C_1C3827") : ThemeBrush.Pick("C_2B1D00");
+
+    public Brush ConnectionBadgeText => IsConnected ? ThemeBrush.Pick("C_44FF88") : ThemeBrush.Pick("C_FFB347");
+
+    public string ConnectionBadgeText2 => IsConnected ? "已就绪" : "未连接";
+
+    /// <summary>主题切换或连接状态变化时刷新徽章配色。</summary>
+    public void RefreshConnectionBadge()
+    {
+        OnPropertyChanged(nameof(ConnectionBadgeBg));
+        OnPropertyChanged(nameof(ConnectionBadgeText));
+        OnPropertyChanged(nameof(ConnectionBadgeText2));
+    }
+
+    partial void OnIsConnectedChanged(bool value) => RefreshConnectionBadge();
+
     [ObservableProperty]
     private string _connectedDeviceName = "未连接设备";
 

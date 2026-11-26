@@ -135,15 +135,24 @@ public sealed class EqualValueToVisibilityConverter : IValueConverter
 }
 public sealed class EqualValueToBrushConverter : IValueConverter
 {
-    // 侧边栏导航项：选中才着色，未选中保持透明，避免一排灰块
-    public Brush ActiveBrush { get; set; } = ThemeBrush.Pick("C_1D4E7C");
-    public Brush InactiveBrush { get; set; } = Brushes.Transparent;
+    // 支持两种用法：
+    //   1) 直接给 ActiveBrush / InactiveBrush（静态，切换主题后不刷新，仅用于固定颜色）
+    //   2) 给 ActiveKey / InactiveKey（推荐）：每次转换都从当前主题字典取色，日夜切换立即生效
+    public Brush? ActiveBrush { get; set; }
+    public Brush? InactiveBrush { get; set; }
+    public string? ActiveKey { get; set; }
+    public string? InactiveKey { get; set; }
 
     public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
     {
-        string? valStr = value?.ToString();
-        string? paramStr = parameter?.ToString();
-        return string.Equals(valStr, paramStr, StringComparison.OrdinalIgnoreCase) ? ActiveBrush : InactiveBrush;
+        bool active = string.Equals(value?.ToString(), parameter?.ToString(), StringComparison.OrdinalIgnoreCase);
+        if (active)
+        {
+            return ActiveKey is not null ? ThemeBrush.Pick(ActiveKey)
+                 : ActiveBrush ?? ThemeBrush.Pick("C_1D4E7C");
+        }
+        return InactiveKey is not null ? ThemeBrush.Pick(InactiveKey)
+             : InactiveBrush ?? Brushes.Transparent;
     }
 
     public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) => throw new NotSupportedException();
