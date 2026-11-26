@@ -265,6 +265,28 @@ public partial class MainViewModel : ObservableObject, IDisposable
         _chromecastButtonReceiver.SourceBound += OnEtwSourceBound;
         _chromecastButtonReceiver.UnexpectedDisconnect += OnEtwUnexpectedDisconnect;
         _chromecastButtonReceiver.StatusChanged += OnEtwStatusChanged;
+
+        StartAppFocusWarmup();
+    }
+
+    private System.Windows.Threading.DispatcherTimer? _appFocusWarmupTimer;
+
+    /// <summary>
+    /// 集成应用（WorkBuddy 等）的无障碍树扫描可能耗时几十秒，
+    /// 若等到按语音键才扫描必然超时。这里在集成应用位于前台时
+    /// 后台预扫描并缓存输入框位置，语音按下时直接聚焦。
+    /// </summary>
+    private void StartAppFocusWarmup()
+    {
+        if (_appFocusWarmupTimer != null) return;
+        _appFocusWarmupTimer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(3) };
+        _appFocusWarmupTimer.Tick += (_, _) =>
+        {
+            if (_activeVoiceSession != null) return;   // 语音进行中不抢占扫描锁
+            if (AppComposerFocusForTest.Capture(_configService.Current.AppIntegrations) is not { } target) return;
+            AppComposerFocusForTest.WarmUp(target);
+        };
+        _appFocusWarmupTimer.Start();
     }
 
     private void OnDevicesChanged()

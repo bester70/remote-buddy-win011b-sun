@@ -24,13 +24,23 @@ internal interface IAppComposerFocus
     AppFocusTarget? Capture(IReadOnlyDictionary<string, bool>? enabledIntegrations);
     bool IsForeground(AppFocusTarget target);
     Task<AppFocusResult> FocusAsync(AppFocusTarget target, Func<bool> isVoiceLive, CancellationToken cancellationToken);
+    void WarmUp(AppFocusTarget target);
 }
 
 internal sealed class AppComposerFocus : IAppComposerFocus
 {
-    internal static readonly TimeSpan FocusTimeout = TimeSpan.FromMilliseconds(350);
+    internal static readonly TimeSpan FocusTimeout = TimeSpan.FromMilliseconds(600);
+    // Chromium 内核应用（WorkBuddy 等）的无障碍树遍历可能需要几十秒；
+    // 扫描只受此预算约束，扫描结果写入缓存供后续按键免遍历直接聚焦。
+    internal static readonly TimeSpan ScanBudget = TimeSpan.FromSeconds(120);
     private const int MaximumElements = 180;
+    private const int FocusVerifyMilliseconds = 400;
     private int _findingComposer;
+
+    // 窗口句柄 -> 已定位的输入框元素。首次扫描可能耗时很长，缓存后
+    // 后续语音按键在几百毫秒内即可完成聚焦。
+    private readonly object _cacheLock = new();
+    private readonly Dictionary<nint, AutomationElement> _composerCache = new();
 
     private static readonly Dictionary<string, string> ProcessIntegrations = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -77,11 +87,31 @@ internal sealed class AppComposerFocus : IAppComposerFocus
 
     public Task<AppFocusResult> FocusAsync(AppFocusTarget target, Func<bool> isVoiceLive, CancellationToken cancellationToken)
     {
-        if (Interlocked.CompareExchange(ref _findingComposer, 1, 0) != 0)
-            return Task.FromResult(AppFocusResult.ComposerUnavailable);
+        // 快路径：命中缓存时无需遍历，直接聚焦，能赶上语音按键的紧凑预算。
+        var cached = PeekCachedComposer(target.Window);
+        if (cached != null)
+        {
+            return Task.Run(() =>
+            {
+                try
+                {
+                    return FocusCached(target, cached, isVoiceLive, cancellationToken);
+                }
+                catch (Exception ex) when (ex is ElementNotAvailableException or COMException or
+                    InvalidOperationException or UnauthorizedAccessException or ArgumentException)
+                {
+                    AppLogger.Info($"Application integration cache stale: app={target.IntegrationId}, type={ex.GetType().Name}", "AppComposerFocus");
+                    DropCache(target.Window);
+                    return AppFocusResult.ComposerUnavailable;
+                }
+            });
+        }
 
         // UI Automation providers can block. Keep their work off the UI thread and
         // allow only one outstanding traversal, including after a timeout.
+        if (Interlocked.CompareExchange(ref _findingComposer, 1, 0) != 0)
+            return Task.FromResult(AppFocusResult.ComposerUnavailable);
+
         return Task.Run(() =>
         {
             try
@@ -101,19 +131,113 @@ internal sealed class AppComposerFocus : IAppComposerFocus
         });
     }
 
-    private AppFocusResult Focus(AppFocusTarget target, Func<bool> isVoiceLive, CancellationToken cancellationToken)
+    public void WarmUp(AppFocusTarget target)
     {
-        var elapsed = Stopwatch.StartNew();
-        AppFocusResult? CheckTarget()
+        var cached = PeekCachedComposer(target.Window);
+        if (cached != null)
         {
-            if (cancellationToken.IsCancellationRequested || elapsed.Elapsed >= FocusTimeout || !isVoiceLive())
-                return AppFocusResult.TimedOut;
-            return IsForeground(target) ? null : AppFocusResult.ForegroundChanged;
+            try
+            {
+                var item = cached.Current;
+                if (item.IsEnabled && !item.IsOffscreen) return;
+                DropCache(target.Window);
+            }
+            catch (ElementNotAvailableException)
+            {
+                DropCache(target.Window);
+            }
         }
 
-        if (CheckTarget() is { } beforeScan) return beforeScan;
-        if (HasEditableFocus()) return AppFocusResult.ExistingInput;
+        if (Interlocked.CompareExchange(ref _findingComposer, 1, 0) != 0) return;
+        Task.Run(() =>
+        {
+            try
+            {
+                LocateComposer(target);
+            }
+            catch (Exception ex) when (ex is ElementNotAvailableException or COMException or
+                InvalidOperationException or UnauthorizedAccessException or ArgumentException)
+            {
+                AppLogger.Info($"Application integration warmup error: app={target.IntegrationId}, type={ex.GetType().Name}", "AppComposerFocus");
+            }
+            finally
+            {
+                Volatile.Write(ref _findingComposer, 0);
+            }
+        });
+    }
 
+    private AutomationElement? PeekCachedComposer(nint window)
+    {
+        lock (_cacheLock)
+        {
+            return _composerCache.TryGetValue(window, out var element) ? element : null;
+        }
+    }
+
+    private void StoreCache(nint window, AutomationElement composer)
+    {
+        lock (_cacheLock)
+        {
+            _composerCache[window] = composer;
+        }
+    }
+
+    private void DropCache(nint window)
+    {
+        lock (_cacheLock)
+        {
+            _composerCache.Remove(window);
+        }
+    }
+
+    private AppFocusResult FocusCached(AppFocusTarget target, AutomationElement composer, Func<bool> isVoiceLive, CancellationToken cancellationToken)
+    {
+        if (cancellationToken.IsCancellationRequested || !isVoiceLive()) return AppFocusResult.ComposerUnavailable;
+        if (!IsForeground(target)) return AppFocusResult.ForegroundChanged;
+        var item = composer.Current;
+        if (item.IsOffscreen || !item.IsEnabled || item.IsPassword ||
+            !IsEditable(composer, item.ControlType))
+        {
+            DropCache(target.Window);
+            return AppFocusResult.ComposerUnavailable;
+        }
+        if (item.HasKeyboardFocus) return AppFocusResult.ExistingInput;
+        composer.SetFocus();
+        var verify = Stopwatch.StartNew();
+        while (verify.ElapsedMilliseconds < FocusVerifyMilliseconds)
+        {
+            if (composer.Current.HasKeyboardFocus || FocusIsWithin(composer))
+                return AppFocusResult.ComposerFocused;
+            Thread.Sleep(15);
+        }
+        AppLogger.Info($"Application integration focus unconfirmed (cached): app={target.IntegrationId}", "AppComposerFocus");
+        return AppFocusResult.ComposerUnavailable;
+    }
+
+    private AppFocusResult Focus(AppFocusTarget target, Func<bool> isVoiceLive, CancellationToken cancellationToken)
+    {
+        if (HasEditableFocus()) return AppFocusResult.ExistingInput;
+        var composer = LocateComposer(target);
+        if (composer == null) return AppFocusResult.ComposerUnavailable;
+        // 扫描可能耗时数十秒；缓存已写入，但聚焦仍需语音会话仍在进行。
+        if (cancellationToken.IsCancellationRequested || !isVoiceLive()) return AppFocusResult.ComposerUnavailable;
+        if (!IsForeground(target)) return AppFocusResult.ForegroundChanged;
+        composer.SetFocus();
+        var verify = Stopwatch.StartNew();
+        while (verify.ElapsedMilliseconds < FocusVerifyMilliseconds)
+        {
+            if (composer.Current.HasKeyboardFocus || FocusIsWithin(composer))
+                return AppFocusResult.ComposerFocused;
+            Thread.Sleep(15);
+        }
+        AppLogger.Info($"Application integration focus unconfirmed: app={target.IntegrationId}", "AppComposerFocus");
+        return AppFocusResult.ComposerUnavailable;
+    }
+
+    private AutomationElement? LocateComposer(AppFocusTarget target)
+    {
+        var elapsed = Stopwatch.StartNew();
         var root = AutomationElement.FromHandle(target.Window);
         var walker = TreeWalker.ControlViewWalker;
         bool isWorkBuddy = target.IntegrationId == "workbuddy";
@@ -137,7 +261,7 @@ internal sealed class AppComposerFocus : IAppComposerFocus
         int matchingControls = 0;
         for (int index = 0; index < candidates.Count && index < MaximumElements; index++)
         {
-            if (CheckTarget() is { } duringScan) return duringScan;
+            if (elapsed.Elapsed >= ScanBudget || !IsForeground(target)) return null;
             var element = candidates[index];
             var item = element.Current;
             if (item.IsPassword) continue;
@@ -146,7 +270,7 @@ internal sealed class AppComposerFocus : IAppComposerFocus
                 continue;
             int score = ComposerScore(target.IntegrationId, item.AutomationId, item.Name);
             if (score == 0 && isWorkBuddy && string.IsNullOrWhiteSpace(item.Name) &&
-                CheckTarget() == null && HasWorkBuddyComposerControls(element, walker))
+                elapsed.Elapsed < ScanBudget && IsForeground(target) && HasWorkBuddyComposerControls(element, walker))
             {
                 score = 1;
             }
@@ -172,21 +296,11 @@ internal sealed class AppComposerFocus : IAppComposerFocus
         if (composer == null || ambiguous)
         {
             AppLogger.Info($"Application integration search: app={target.IntegrationId}, candidates={candidates.Count}, matching={matchingControls}, ambiguous={ambiguous}", "AppComposerFocus");
-            return AppFocusResult.ComposerUnavailable;
+            return null;
         }
-        if (CheckTarget() is { } beforeFocus) return beforeFocus;
-        if (HasEditableFocus()) return AppFocusResult.ExistingInput;
-        if (CheckTarget() is { } afterFocusCheck) return afterFocusCheck;
-        composer.SetFocus();
-        for (int attempt = 0; attempt < 4; attempt++)
-        {
-            if (CheckTarget() is { } afterFocus) return afterFocus;
-            if (composer.Current.HasKeyboardFocus || FocusIsWithin(composer))
-                return AppFocusResult.ComposerFocused;
-            if (attempt < 3) Thread.Sleep(15);
-        }
-        AppLogger.Info($"Application integration focus unconfirmed: app={target.IntegrationId}", "AppComposerFocus");
-        return AppFocusResult.ComposerUnavailable;
+        StoreCache(target.Window, composer);
+        AppLogger.Info($"Application integration composer cached: app={target.IntegrationId}, elapsedMs={elapsed.ElapsedMilliseconds}", "AppComposerFocus");
+        return composer;
     }
 
     private static bool FocusIsWithin(AutomationElement composer)

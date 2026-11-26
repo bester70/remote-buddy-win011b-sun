@@ -57,6 +57,8 @@ public class MainViewModelTests
             Token = cancellationToken;
             return Completion.Task;
         }
+
+        public void WarmUp(AppFocusTarget target) { }
     }
 
     private sealed class TestBluetoothManager : IBluetoothManager
