@@ -34,27 +34,49 @@ Remote Buddy（遥控搭子）Windows 版把蓝牙电视遥控器变成 Windows 
 
 > 截图使用示例设备与虚拟驱动就绪状态展示界面布局。
 
-### 通用 · 日间模式
+### 日间模式
+
+#### 通用
 
 <img src="docs/screenshots/readme-general-light.png" alt="Remote Buddy Windows 通用界面（日间模式）" width="680">
 
 ---
 
-### 通用 · 夜间模式
+#### 权限与驱动
+
+<img src="docs/screenshots/readme-permissions-light.png" alt="Remote Buddy Windows 权限与驱动界面（日间模式）" width="680">
+
+---
+
+#### 遥控器连接
+
+<img src="docs/screenshots/readme-devices-light.png" alt="Remote Buddy Windows 遥控器连接界面（日间模式）" width="680">
+
+---
+
+#### 输入法集成
+
+<img src="docs/screenshots/readme-integrations-light.png" alt="Remote Buddy Windows 输入法集成界面（日间模式）" width="680">
+
+---
+
+#### 按键映射
+
+<img src="docs/screenshots/readme-mapping-light.png" alt="Remote Buddy Windows 按键映射界面（日间模式）" width="680">
+
+---
+
+#### 应用集成
+
+<img src="docs/screenshots/readme-appintegration-light.png" alt="Remote Buddy Windows 应用集成界面（日间模式）" width="680">
+
+---
+
+### 夜间模式
+
+> 布局与日间完全一致，仅配色不同。
 
 <img src="docs/screenshots/readme-general-dark.png" alt="Remote Buddy Windows 通用界面（夜间模式）" width="680">
-
----
-
-### 设备连接
-
-<img src="docs/screenshots/readme-devices.png" alt="Remote Buddy Windows 设备连接界面" width="680">
-
----
-
-### 输入法集成
-
-<img src="docs/screenshots/readme-integrations.png" alt="Remote Buddy Windows 输入法集成界面" width="680">
 
 ---
 
