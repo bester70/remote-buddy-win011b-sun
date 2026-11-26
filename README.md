@@ -20,13 +20,7 @@
 >
 > 「通用」页新增外观切换，深浅两套简约配色即时生效、无需重启，选择自动记住。
 >
-> 安装包、设备兼容列表与使用说明请以原项目为准。
-
-Remote Buddy（遥控搭子）Windows 版把蓝牙电视遥控器变成 Windows 10 / 11 上的全局语音输入与快捷控制工具。拿起遥控器说话、松开结束，把语音直接送入微信输入法、豆包输入法、腾讯 Chatterfly、Typeless、Windows 系统听写或其他自定义全局快捷键语音工具，同时支持自定义普通按键快捷键、媒体控制与常用文本。
-
-[产品官网](https://remote.zfdang.com) · [官网下载](https://remote.zfdang.com/downloads/index.html#platform-windows) · [GitHub Releases](https://github.com/zfdang/remote-buddy-windows/releases/latest) · [设备选购指南](https://remote.zfdang.com/device.html) · [Windows 使用指南 (FAQ)](https://remote.zfdang.com/faq.html#windows-guide)
-
-> 🍎 **macOS 原生版**：如果你正在寻找 macOS 版本，请移步原创项目 **[remote-buddy (macOS 版)](https://github.com/zfdang/remote-buddy)**（基于原生 Swift / AppKit 与自研 `Remote Buddy Mic` CoreAudio 驱动）。本项目为 **remote-buddy 的同源 Windows 10/11 原生移植版本**，纯软件直连电脑内置蓝牙，无需额外 USB 硬件接收器。
+> 安装包与使用说明以本仓库 Releases 及本文档为准。
 
 ---
 
@@ -107,19 +101,20 @@ Remote Buddy 使用 Windows 蓝牙与输入接口采集遥控器信号，用 USB
 
 ## 快速上手
 
-1. **下载并完整解压**：前往 [官网下载页](https://remote.zfdang.com/downloads/index.html#platform-windows) 或 [GitHub Releases](https://github.com/zfdang/remote-buddy-windows/releases/latest) 下载 `Remote_Buddy_Windows_*_x64.zip`（自包含单文件绿色版，基于 .NET 10 LTS 发布，无需另装运行库），将其**完整解压**到固定目录（例如 `D:\Tools\RemoteBuddy`）。
+1. **获取程序并完整解压**：从**本仓库的 Releases 页面**下载 `Remote_Buddy_Windows_*_x64.zip`（自包含单文件绿色版，基于 .NET 10 LTS 发布，无需另装运行库）；也可以按「从源码构建与测试」自行编译。将压缩包**完整解压**到固定目录（例如 `D:\Tools\RemoteBuddy`）。
 2. **以管理员身份运行**：右键点击 `RemoteBuddy.App.exe` 选择**「以管理员身份运行」**（首次运行若出现 SmartScreen 提示，可点击「更多信息 → 仍要运行」）。
    > 💡 **为什么推荐管理员权限**：
    > - 通过 **BthPort ETW** 内核事件完整捕获 Chromecast G9N9N 普通按键以及小米 RC003 的返回、音量加减键；
    > - 通过已签名的 USB/IP 虚拟键盘统一发送全部语音工具快捷键（绕开 `LLKHF_INJECTED` 过滤，适配豆包、微信、Chatterfly 等工具）；
    > - 跨越 Windows **UIPI** 权限隔离，向管理员终端或提权应用窗口正常注入快捷键；
    > - 支持在向导内安装驱动或重启异常的蓝牙适配器。
-3. **安装 VB-CABLE 虚拟麦克风并重启 Windows**：在向导第 2 步或主界面「权限与驱动」中点击**「安装 VB-CABLE」**（应用会优先从官网镜像下载固定校验的 `VBCABLE_Driver_Pack46.zip` 并支持 VB-Audio 官网回退），在安装器中选择 `Install Driver` 后**重启电脑**。
+3. **安装 VB-CABLE 虚拟麦克风并重启 Windows**：在向导第 2 步或主界面「权限与驱动」中点击**「安装 VB-CABLE」**（应用会自动下载并校验安装包），在安装器中选择 `Install Driver` 后**重启电脑**。
    > 若安装后系统扬声器无声，只需点击任务栏音量图标，将 Windows 默认**播放输出设备**从 `CABLE Input` 切回你的物理扬声器或耳机即可。
 4. **配对并在应用内连接遥控器**：先在 Windows 蓝牙设置中配对遥控器（或通过向导扫描），随后**务必在向导或「遥控器连接」页面点击对应设备的「连接」**以建立 ATVV 语音服务。
 5. **设置麦克风并验收**：在目标输入法中选择 `CABLE Output (VB-Audio Virtual Cable)` 作为录音麦克风，保持语音快捷键与向导一致，完成一次「语音转写验收」即可开始使用。
+6. **011B 固件遥控器额外一步**：`REV&011B` 批次的遥控器需运行本仓库 `remote-bridge/` 内的按键桥接工具才能全键可用，安装与自启动配置见 [remote-bridge/README.md](remote-bridge/README.md)。`0110` 批次无需此步骤。
 
-更详细的故障排查（如配对无响应、输入法设置、按键附加映射机制等）请参阅 **[Windows 平台安装与使用指南 (FAQ)](https://remote.zfdang.com/faq.html#windows-guide)**。
+> 故障排查、按键机制与协议细节见下文「项目文档」列出的本仓库 `docs/` 文档。
 
 ---
 
@@ -127,7 +122,7 @@ Remote Buddy 使用 Windows 蓝牙与输入接口采集遥控器信号，用 USB
 
 | 型号 | 普通键在 Windows 上的采集方式 | 语音与实机状态 |
 | :--- | :--- | :--- |
-| **Google Chromecast 遥控器（G9N9N）** | 实测主要依赖 BthPort ETW，从设备的 HID over GATT 通知解码普通键；也兼容有来源句柄的 Raw Input / HID 事件 | ATVV（默认智能切换免提 + 最长约 5 分钟保活）。Windows 11 已验证语音与多枚普通键 |
+| **Google Chromecast 遥控器（G9N9N）** | 实测主要依赖 BthPort ETW，从设备的 HID over GATT 通知解码普通键；也兼容有来源句柄的 Raw Input / HID 事件。`011B` 批次需配合 `remote-bridge/` 桥接才能全键可用，`0110` 批次无需 | ATVV（默认智能切换免提 + 最长约 5 分钟保活）。Windows 11 已验证语音与多枚普通键 |
 | **小米蓝牙遥控器 2 Pro（RC003）** | 方向键、确认、主页等走 Raw Input 键盘事件；ETW 补取 Windows 未交付给 Raw Input 的返回、音量加和音量减 | ATVV（按住说话，受固件约 60 秒上限约束）。Windows 11 已验证语音和按键（含上述三个补取键） |
 | **小米蓝牙遥控器 2（RC001）** | 具备小米设备处理路径，具体键位报告待独立验证 | ATVV。Windows 真机验收待补 |
 | **Google TV Streamer 遥控器（GY3LE）** | 代码包含型号与 ETW/HID 采集路径，覆盖范围待独立验证 | ATVV 兼容。Windows 真机验收待补 |
@@ -183,6 +178,7 @@ Windows 11 已实机验证一只 RC003 与一只 G9N9N 同时连接共存：两�
 - [小米 RC003 按键与 Windows 报告](docs/xiaomi-rc003-buttons.md) · Raw Input 键码、ETW 补取键及默认映射
 - [G9N9N 按键与 Windows 报告](docs/g9n9n-buttons.md) · HID 索引、Consumer Usage、智能切换模式及默认映射
 - [ATVV 协议参考](docs/device-protocols.md) · [软件架构](docs/architecture.md)
+- [011B 按键桥接](remote-bridge/README.md) · 011B 固件遥控器全键可用的配置、固件版本区分与开机自启
 
 ---
 
