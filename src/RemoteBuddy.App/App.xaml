@@ -1,0 +1,234 @@
+﻿<Application x:Class="RemoteBuddy.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:converters="clr-namespace:RemoteBuddy.App.Converters"
+             Startup="OnStartup">
+    <Application.Resources>
+        <!-- ===== 主题色板：Col_ 由 ThemeService 在运行时改写，C_ 是共享 Brush ===== -->
+        <Color x:Key="Col_007ACC">#007ACC</Color>
+        <Color x:Key="Col_0098FF">#0098FF</Color>
+        <Color x:Key="Col_00CC66">#00CC66</Color>
+        <Color x:Key="Col_00E676">#00E676</Color>
+        <Color x:Key="Col_111111">#111111</Color>
+        <Color x:Key="Col_15281C">#15281C</Color>
+        <Color x:Key="Col_1A1D20">#1A1D20</Color>
+        <Color x:Key="Col_1C1D20">#1C1D20</Color>
+        <Color x:Key="Col_1C1E22">#1C1E22</Color>
+        <Color x:Key="Col_1C3827">#1C3827</Color>
+        <Color x:Key="Col_1D1F23">#1D1F23</Color>
+        <Color x:Key="Col_1D4E7C">#1D4E7C</Color>
+        <Color x:Key="Col_1E1E1E">#1E1E1E</Color>
+        <Color x:Key="Col_1E2024">#1E2024</Color>
+        <Color x:Key="Col_1F2328">#1F2328</Color>
+        <Color x:Key="Col_203C3A">#203C3A</Color>
+        <Color x:Key="Col_222222">#222222</Color>
+        <Color x:Key="Col_22252A">#22252A</Color>
+        <Color x:Key="Col_223344">#223344</Color>
+        <Color x:Key="Col_242629">#242629</Color>
+        <Color x:Key="Col_24262A">#24262A</Color>
+        <Color x:Key="Col_252526">#252526</Color>
+        <Color x:Key="Col_25272B">#25272B</Color>
+        <Color x:Key="Col_25282E">#25282E</Color>
+        <Color x:Key="Col_252A30">#252A30</Color>
+        <Color x:Key="Col_292D35">#292D35</Color>
+        <Color x:Key="Col_2B1D00">#2B1D00</Color>
+        <Color x:Key="Col_2D2D30">#2D2D30</Color>
+        <Color x:Key="Col_2D3036">#2D3036</Color>
+        <Color x:Key="Col_2D6A42">#2D6A42</Color>
+        <Color x:Key="Col_333740">#333740</Color>
+        <Color x:Key="Col_333842">#333842</Color>
+        <Color x:Key="Col_382326">#382326</Color>
+        <Color x:Key="Col_383B42">#383B42</Color>
+        <Color x:Key="Col_3D2E18">#3D2E18</Color>
+        <Color x:Key="Col_3E3E42">#3E3E42</Color>
+        <Color x:Key="Col_3E4249">#3E4249</Color>
+        <Color x:Key="Col_41776B">#41776B</Color>
+        <Color x:Key="Col_44FF88">#44FF88</Color>
+        <Color x:Key="Col_455060">#455060</Color>
+        <Color x:Key="Col_466A8D">#466A8D</Color>
+        <Color x:Key="Col_4A5260">#4A5260</Color>
+        <Color x:Key="Col_4DA6FF">#4DA6FF</Color>
+        <Color x:Key="Col_555555">#555555</Color>
+        <Color x:Key="Col_663333">#663333</Color>
+        <Color x:Key="Col_666666">#666666</Color>
+        <Color x:Key="Col_82C4FF">#82C4FF</Color>
+        <Color x:Key="Col_83D8C4">#83D8C4</Color>
+        <Color x:Key="Col_888888">#888888</Color>
+        <Color x:Key="Col_88C5FF">#88C5FF</Color>
+        <Color x:Key="Col_88CCFF">#88CCFF</Color>
+        <Color x:Key="Col_8A5A1A">#8A5A1A</Color>
+        <Color x:Key="Col_A9D7FF">#A9D7FF</Color>
+        <Color x:Key="Col_AAAAAA">#AAAAAA</Color>
+        <Color x:Key="Col_AAB1BE">#AAB1BE</Color>
+        <Color x:Key="Col_B87A28">#B87A28</Color>
+        <Color x:Key="Col_C1F4E7">#C1F4E7</Color>
+        <Color x:Key="Col_CCCCCC">#CCCCCC</Color>
+        <Color x:Key="Col_D07578">#D07578</Color>
+        <Color x:Key="Col_E67E22">#E67E22</Color>
+        <Color x:Key="Col_FF4444">#FF4444</Color>
+        <Color x:Key="Col_FF6666">#FF6666</Color>
+        <Color x:Key="Col_FF9900">#FF9900</Color>
+        <Color x:Key="Col_FFB347">#FFB347</Color>
+        <Color x:Key="Col_FFCC66">#FFCC66</Color>
+        <Color x:Key="Col_FFD0D0">#FFD0D0</Color>
+        <Color x:Key="Col_FFD480">#FFD480</Color>
+        <Color x:Key="Col_FFFFFF">#FFFFFF</Color>
+        <Color x:Key="Col_AccentButton">#007ACC</Color>
+        <Color x:Key="Col_AccentHover">#007ACC</Color>
+        <Color x:Key="Col_WarningButton">#8A5A1A</Color>
+
+        <SolidColorBrush x:Key="C_007ACC" Color="{DynamicResource Col_007ACC}"/>
+        <SolidColorBrush x:Key="C_0098FF" Color="{DynamicResource Col_0098FF}"/>
+        <SolidColorBrush x:Key="C_00CC66" Color="{DynamicResource Col_00CC66}"/>
+        <SolidColorBrush x:Key="C_00E676" Color="{DynamicResource Col_00E676}"/>
+        <SolidColorBrush x:Key="C_111111" Color="{DynamicResource Col_111111}"/>
+        <SolidColorBrush x:Key="C_15281C" Color="{DynamicResource Col_15281C}"/>
+        <SolidColorBrush x:Key="C_1A1D20" Color="{DynamicResource Col_1A1D20}"/>
+        <SolidColorBrush x:Key="C_1C1D20" Color="{DynamicResource Col_1C1D20}"/>
+        <SolidColorBrush x:Key="C_1C1E22" Color="{DynamicResource Col_1C1E22}"/>
+        <SolidColorBrush x:Key="C_1C3827" Color="{DynamicResource Col_1C3827}"/>
+        <SolidColorBrush x:Key="C_1D1F23" Color="{DynamicResource Col_1D1F23}"/>
+        <SolidColorBrush x:Key="C_1D4E7C" Color="{DynamicResource Col_1D4E7C}"/>
+        <SolidColorBrush x:Key="C_1E1E1E" Color="{DynamicResource Col_1E1E1E}"/>
+        <SolidColorBrush x:Key="C_1E2024" Color="{DynamicResource Col_1E2024}"/>
+        <SolidColorBrush x:Key="C_1F2328" Color="{DynamicResource Col_1F2328}"/>
+        <SolidColorBrush x:Key="C_203C3A" Color="{DynamicResource Col_203C3A}"/>
+        <SolidColorBrush x:Key="C_222222" Color="{DynamicResource Col_222222}"/>
+        <SolidColorBrush x:Key="C_22252A" Color="{DynamicResource Col_22252A}"/>
+        <SolidColorBrush x:Key="C_223344" Color="{DynamicResource Col_223344}"/>
+        <SolidColorBrush x:Key="C_242629" Color="{DynamicResource Col_242629}"/>
+        <SolidColorBrush x:Key="C_24262A" Color="{DynamicResource Col_24262A}"/>
+        <SolidColorBrush x:Key="C_252526" Color="{DynamicResource Col_252526}"/>
+        <SolidColorBrush x:Key="C_25272B" Color="{DynamicResource Col_25272B}"/>
+        <SolidColorBrush x:Key="C_25282E" Color="{DynamicResource Col_25282E}"/>
+        <SolidColorBrush x:Key="C_252A30" Color="{DynamicResource Col_252A30}"/>
+        <SolidColorBrush x:Key="C_292D35" Color="{DynamicResource Col_292D35}"/>
+        <SolidColorBrush x:Key="C_2B1D00" Color="{DynamicResource Col_2B1D00}"/>
+        <SolidColorBrush x:Key="C_2D2D30" Color="{DynamicResource Col_2D2D30}"/>
+        <SolidColorBrush x:Key="C_2D3036" Color="{DynamicResource Col_2D3036}"/>
+        <SolidColorBrush x:Key="C_2D6A42" Color="{DynamicResource Col_2D6A42}"/>
+        <SolidColorBrush x:Key="C_333740" Color="{DynamicResource Col_333740}"/>
+        <SolidColorBrush x:Key="C_333842" Color="{DynamicResource Col_333842}"/>
+        <SolidColorBrush x:Key="C_382326" Color="{DynamicResource Col_382326}"/>
+        <SolidColorBrush x:Key="C_383B42" Color="{DynamicResource Col_383B42}"/>
+        <SolidColorBrush x:Key="C_3D2E18" Color="{DynamicResource Col_3D2E18}"/>
+        <SolidColorBrush x:Key="C_3E3E42" Color="{DynamicResource Col_3E3E42}"/>
+        <SolidColorBrush x:Key="C_3E4249" Color="{DynamicResource Col_3E4249}"/>
+        <SolidColorBrush x:Key="C_41776B" Color="{DynamicResource Col_41776B}"/>
+        <SolidColorBrush x:Key="C_44FF88" Color="{DynamicResource Col_44FF88}"/>
+        <SolidColorBrush x:Key="C_455060" Color="{DynamicResource Col_455060}"/>
+        <SolidColorBrush x:Key="C_466A8D" Color="{DynamicResource Col_466A8D}"/>
+        <SolidColorBrush x:Key="C_4A5260" Color="{DynamicResource Col_4A5260}"/>
+        <SolidColorBrush x:Key="C_4DA6FF" Color="{DynamicResource Col_4DA6FF}"/>
+        <SolidColorBrush x:Key="C_555555" Color="{DynamicResource Col_555555}"/>
+        <SolidColorBrush x:Key="C_663333" Color="{DynamicResource Col_663333}"/>
+        <SolidColorBrush x:Key="C_666666" Color="{DynamicResource Col_666666}"/>
+        <SolidColorBrush x:Key="C_82C4FF" Color="{DynamicResource Col_82C4FF}"/>
+        <SolidColorBrush x:Key="C_83D8C4" Color="{DynamicResource Col_83D8C4}"/>
+        <SolidColorBrush x:Key="C_888888" Color="{DynamicResource Col_888888}"/>
+        <SolidColorBrush x:Key="C_88C5FF" Color="{DynamicResource Col_88C5FF}"/>
+        <SolidColorBrush x:Key="C_88CCFF" Color="{DynamicResource Col_88CCFF}"/>
+        <SolidColorBrush x:Key="C_8A5A1A" Color="{DynamicResource Col_8A5A1A}"/>
+        <SolidColorBrush x:Key="C_A9D7FF" Color="{DynamicResource Col_A9D7FF}"/>
+        <SolidColorBrush x:Key="C_AAAAAA" Color="{DynamicResource Col_AAAAAA}"/>
+        <SolidColorBrush x:Key="C_AAB1BE" Color="{DynamicResource Col_AAB1BE}"/>
+        <SolidColorBrush x:Key="C_B87A28" Color="{DynamicResource Col_B87A28}"/>
+        <SolidColorBrush x:Key="C_C1F4E7" Color="{DynamicResource Col_C1F4E7}"/>
+        <SolidColorBrush x:Key="C_CCCCCC" Color="{DynamicResource Col_CCCCCC}"/>
+        <SolidColorBrush x:Key="C_D07578" Color="{DynamicResource Col_D07578}"/>
+        <SolidColorBrush x:Key="C_E67E22" Color="{DynamicResource Col_E67E22}"/>
+        <SolidColorBrush x:Key="C_FF4444" Color="{DynamicResource Col_FF4444}"/>
+        <SolidColorBrush x:Key="C_FF6666" Color="{DynamicResource Col_FF6666}"/>
+        <SolidColorBrush x:Key="C_FF9900" Color="{DynamicResource Col_FF9900}"/>
+        <SolidColorBrush x:Key="C_FFB347" Color="{DynamicResource Col_FFB347}"/>
+        <SolidColorBrush x:Key="C_FFCC66" Color="{DynamicResource Col_FFCC66}"/>
+        <SolidColorBrush x:Key="C_FFD0D0" Color="{DynamicResource Col_FFD0D0}"/>
+        <SolidColorBrush x:Key="C_FFD480" Color="{DynamicResource Col_FFD480}"/>
+        <SolidColorBrush x:Key="C_FFFFFF" Color="{DynamicResource Col_FFFFFF}"/>
+        <SolidColorBrush x:Key="AccentButtonBrush" Color="{DynamicResource Col_AccentButton}"/>
+        <SolidColorBrush x:Key="AccentHoverBrush" Color="{DynamicResource Col_AccentHover}"/>
+        <SolidColorBrush x:Key="WarningButtonBrush" Color="{DynamicResource Col_WarningButton}"/>
+
+        <SolidColorBrush x:Key="PrimaryBackgroundBrush" Color="{DynamicResource Col_1E1E1E}"/>
+        <SolidColorBrush x:Key="SidebarBackgroundBrush" Color="{DynamicResource Col_252526}"/>
+        <SolidColorBrush x:Key="CardBackgroundBrush" Color="{DynamicResource Col_2D2D30}"/>
+        <SolidColorBrush x:Key="AccentColorBrush" Color="{DynamicResource Col_007ACC}"/>
+        <SolidColorBrush x:Key="PrimaryTextBrush" Color="{DynamicResource Col_FFFFFF}"/>
+        <SolidColorBrush x:Key="SecondaryTextBrush" Color="{DynamicResource Col_AAAAAA}"/>
+        <SolidColorBrush x:Key="BorderColorBrush" Color="{DynamicResource Col_3E3E42}"/>
+
+        <!-- Value Converters -->
+        <converters:BoolToBrushConverter x:Key="BoolToBrushConverter"/>
+        <converters:BoolToConfiguredBrushConverter x:Key="BoolToConfiguredBrushConverter"/>
+        <converters:StringToVisibilityConverter x:Key="StringToVisibilityConverter"/>
+        <converters:BoolToScanTextConverter x:Key="BoolToScanTextConverter"/>
+        <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+        <converters:NullToVisibilityConverter x:Key="NullToVisibilityConverter"/>
+        <converters:EqualValueToVisibilityConverter x:Key="EqualValueToVisibilityConverter"/>
+        <converters:EqualValueToBoolConverter x:Key="EqualValueToBoolConverter"/>
+        <converters:EqualValueToBrushConverter x:Key="EqualValueToBrushConverter"/>
+        <converters:GainToDbTextConverter x:Key="GainToDbTextConverter"/>
+        <converters:BatteryVisibilityConverter x:Key="BatteryVisibilityConverter"/>
+        <converters:EnumToDisplayNameConverter x:Key="EnumToDisplayNameConverter"/>
+        <converters:BoolToConnectionTextConverter x:Key="BoolToConnectionTextConverter"/>
+
+        <!-- Modern Button Style -->
+        <Style TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource C_3E3E42}"/>
+            <Setter Property="Foreground" Value="{StaticResource C_FFFFFF}"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="{StaticResource C_555555}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="4">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource AccentHoverBrush}"/>
+                    <Setter Property="BorderBrush" Value="{StaticResource C_0098FF}"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Opacity" Value="0.4"/>
+                    <Setter Property="Cursor" Value="Arrow"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Header External Link Style -->
+        <Style x:Key="HeaderLinkButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="4,2"/>
+            <Setter Property="Foreground" Value="{StaticResource C_4DA6FF}"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                            <TextBlock x:Name="LinkText"
+                                       Text="{TemplateBinding Content}"
+                                       Foreground="{TemplateBinding Foreground}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Foreground" Value="{StaticResource C_82C4FF}"/>
+                                <Setter TargetName="LinkText" Property="TextDecorations" Value="Underline"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Application.Resources>
+</Application>
